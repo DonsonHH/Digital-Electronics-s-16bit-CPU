@@ -4,3 +4,6 @@ Thumbs.db
 ~$*
 __pycache__/
 /CPU核心设计/tools.local.json
+
+# Local working projects for the EES-331 example.
+/examples/ees331/work/

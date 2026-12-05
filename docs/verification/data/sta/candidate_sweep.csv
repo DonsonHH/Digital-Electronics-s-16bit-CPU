@@ -1,0 +1,7 @@
+implementation_MHz,analysis_MHz,period_ns,setup_ns,hold_ns,pulse_width_ns,startpoint,endpoint
+110,110,9.090909090909092,0.428,0.039,3.295,logic_i/engine_i/final_q_reg_0_6/CLKARDCLK,logic_i/engine_i/first_error_reg[15]/CE
+110,115,8.695652173913043,0.033,0.039,3.098,logic_i/engine_i/final_q_reg_0_6/CLKARDCLK,logic_i/engine_i/first_error_reg[15]/CE
+125,125,8.0,-0.430,0.046,2.750,logic_i/engine_i/system_i/im_q_reg_6/CLKARDCLK,logic_i/engine_i/first_error_reg[6]/CE
+125,118.5,8.438818565400844,0.009,0.046,2.969,logic_i/engine_i/system_i/im_q_reg_6/CLKARDCLK,logic_i/engine_i/first_error_reg[6]/CE
+125,118.6,8.431703204047217,0.002,0.046,2.966,logic_i/engine_i/system_i/im_q_reg_6/CLKARDCLK,logic_i/engine_i/first_error_reg[6]/CE
+125,118.7,8.424599831508003,-0.005,0.046,2.962,logic_i/engine_i/system_i/im_q_reg_6/CLKARDCLK,logic_i/engine_i/first_error_reg[6]/CE

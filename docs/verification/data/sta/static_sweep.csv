@@ -1,0 +1,17 @@
+scope,frequency_MHz,period_ns,setup_ns,hold_ns,requirement_ns,startpoint,endpoint,data_delay_ns
+original_dcp,100,10,0.683,0.033,10.000,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+core_internal,100,10,1.657,0.064,10.000,logic_i/engine_i/system_i/core/m_valid_reg/C,logic_i/engine_i/system_i/core/u_pc/pc_reg[2]/CE,8.077
+core_inputs,100,10,1.165,0.064,10.000,logic_i/engine_i/system_i/data_ram_reg/CLKARDCLK,logic_i/engine_i/system_i/core/m_c_reg/D,8.560
+core_outputs,100,10,1.657,0.064,10.000,logic_i/engine_i/system_i/core/m_valid_reg/C,logic_i/engine_i/system_i/core/u_pc/pc_reg[2]/CE,8.077
+system_internal,100,10,1.165,0.064,10.000,logic_i/engine_i/system_i/data_ram_reg/CLKARDCLK,logic_i/engine_i/system_i/core/m_c_reg/D,8.560
+fixed_route,100,10.0,0.683,0.033,10.000,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,105,9.523809523809524,0.207,0.033,9.524,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,107,9.345794392523365,0.029,0.033,9.346,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,107.3,9.319664492078285,0.003,0.033,9.320,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,107.4,9.31098696461825,-0.006,0.033,9.311,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,108,9.25925925925926,-0.058,0.033,9.259,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,110,9.090909090909092,-0.226,0.033,9.091,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,115,8.695652173913043,-0.621,0.033,8.696,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,125,8.0,-1.317,0.033,8.000,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,150,6.666666666666667,-2.650,0.033,6.667,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815
+fixed_route,200,5.0,-4.317,0.033,5.000,logic_i/engine_i/expected_q_reg_7/CLKARDCLK,logic_i/engine_i/first_error_reg[9]/CE,8.815

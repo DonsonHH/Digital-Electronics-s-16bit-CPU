@@ -1,5 +1,7 @@
 # Pre6 CPU集成与验证
 
+本目录为课堂版交付。期末阶段的 62 例自检、Vivado 2026.1 和三频点上板材料见 [实验记录](../docs/verification/README.md)及[EES-331 示例](../examples/ees331/README.md)。
+
 常用目录：`D:/OneDrive - University of Glasgow/同步文件夹/大三上/Courses/数电/Pre6_CPU集成与验证`。
 
 主要材料为[英文PPT](Pre6_Group2_CPU_Integration_EN.pptx)和[五人英文讲稿与答辩](Pre6_英文讲稿与答辩.docx)。本版为24页连续正文，含独立目录及1.1、3.3.1等层级编号；约1,257个英文词，讲解预算14分钟，另留1分钟换页和指图。中文架构原图用于定位，正文和口头讲解为英文。讲稿首页为五人分工合作表，列明各自准备工作与交叉核对对象。

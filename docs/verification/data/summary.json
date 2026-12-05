@@ -1,0 +1,186 @@
+{
+  "record_date": "2026-11-10",
+  "Vivado": "2026.1",
+  "cpu": "v1.6 AC1",
+  "isa": "v1.5",
+  "board": "EES-331",
+  "part": "xc7z020clg484-1",
+  "xsim": {
+    "core_suites": 9,
+    "native_invocations": 19,
+    "cases": 62,
+    "execution_segments": 72,
+    "negative_mutations": 9
+  },
+  "direct_clock_100_sta": {
+    "setup_ns": 0.683,
+    "hold_ns": 0.033,
+    "resources": {
+      "top": {
+        "LUT": 2630,
+        "FF": 5198,
+        "RAMB36": 44,
+        "RAMB18": 1
+      },
+      "system": {
+        "LUT": 816,
+        "FF": 375,
+        "RAMB36": 8,
+        "RAMB18": 1
+      },
+      "core": {
+        "LUT": 658,
+        "FF": 272,
+        "RAMB36": 0,
+        "RAMB18": 0
+      }
+    }
+  },
+  "offline_sta": {
+    "fixed_default_route_MHz": 107.3,
+    "reimplemented_pass_MHz": 110,
+    "reimplemented_fail_MHz": 125,
+    "candidate_route_estimate_MHz": 118.6
+  },
+  "mmcm": [
+    {
+      "clock_label": "f100",
+      "CPU_MHz": 100,
+      "setup_ns": 0.724,
+      "hold_ns": 0.045,
+      "pulse_width_ns": 2.0,
+      "bit_sha256": "6f3cc2bed6f44589b1e2789c2a996559b4dcf3fd53fa099a213e27b11d8fd27b",
+      "ltx_sha256": "f7900cc0e10bc6c43a692ef2cfcdec262764e5cb19e7a453827f6e2b03f7cb07",
+      "cpu_min_MHz": 99.9936,
+      "cpu_max_MHz": 100.00384,
+      "diagnostic_min_MHz": 199.99744,
+      "diagnostic_max_MHz": 200.00768,
+      "sample_count": 10
+    },
+    {
+      "clock_label": "f110",
+      "CPU_MHz": 110,
+      "setup_ns": 0.367,
+      "hold_ns": 0.026,
+      "pulse_width_ns": 2.0,
+      "bit_sha256": "f90dcda6230d696910056b7de91a93dc87cc59b7c4761fe40c549a9548775e67",
+      "ltx_sha256": "6504ba9f9d30f272ee31e03db0fc0c6cf19d8db126ee42ecbdaac946f150e93b",
+      "cpu_min_MHz": 109.99808,
+      "cpu_max_MHz": 110.00832,
+      "diagnostic_min_MHz": 199.99744,
+      "diagnostic_max_MHz": 200.00768,
+      "sample_count": 10
+    },
+    {
+      "clock_label": "f115",
+      "CPU_MHz": 115,
+      "setup_ns": 0.029,
+      "hold_ns": 0.032,
+      "pulse_width_ns": 2.0,
+      "bit_sha256": "52aea30311600bb0b3a0fba0a463fce7999c32c8f92244ad776091d5befb55c6",
+      "ltx_sha256": "ce1fb58ec9fbdeeb3f5921fcda148a0c256001eb75302617948ef1938234afca",
+      "cpu_min_MHz": 114.9952,
+      "cpu_max_MHz": 115.00544,
+      "diagnostic_min_MHz": 199.99744,
+      "diagnostic_max_MHz": 200.00768,
+      "sample_count": 10
+    }
+  ],
+  "board_scope": {
+    "distinct_cases": 62,
+    "extra_batches_per_clock": 20,
+    "case_executions_per_clock": 1240,
+    "execution_segments_per_clock": 1440,
+    "physical_s1_image": "f100",
+    "frequency_reference_MHz": 100,
+    "reference_calibrated": false,
+    "quantization_bound_MHz": 0.02048
+  },
+  "five_programs": {
+    "all_ops": {
+      "C": 25,
+      "N": 16,
+      "S": 1,
+      "R": 2,
+      "stores": 1,
+      "rf": [
+        5,
+        5,
+        5,
+        32
+      ],
+      "flags": 6,
+      "stop_pc": 18,
+      "halted": 1,
+      "fault": 0
+    },
+    "baseline": {
+      "C": 17,
+      "N": 10,
+      "S": 1,
+      "R": 1,
+      "stores": 1,
+      "rf": [
+        8,
+        2,
+        8,
+        32
+      ],
+      "flags": 6,
+      "stop_pc": 10,
+      "halted": 1,
+      "fault": 0
+    },
+    "loop": {
+      "C": 30,
+      "N": 18,
+      "S": 0,
+      "R": 4,
+      "stores": 0,
+      "rf": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 6,
+      "stop_pc": 6,
+      "halted": 1,
+      "fault": 0
+    },
+    "memory_copy": {
+      "C": 15,
+      "N": 7,
+      "S": 2,
+      "R": 1,
+      "stores": 1,
+      "rf": [
+        48879,
+        48879,
+        0,
+        32
+      ],
+      "flags": 4,
+      "stop_pc": 7,
+      "halted": 1,
+      "fault": 0
+    },
+    "copy_checksum": {
+      "C": 55,
+      "N": 35,
+      "S": 16,
+      "R": 0,
+      "stores": 8,
+      "rf": [
+        0,
+        4658,
+        0,
+        32
+      ],
+      "flags": 0,
+      "stop_pc": 34,
+      "halted": 1,
+      "fault": 0
+    }
+  }
+}

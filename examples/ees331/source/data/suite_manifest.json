@@ -1,0 +1,2515 @@
+{
+  "status": "GENERATED_NOT_HARDWARE_VERIFIED",
+  "CPU": "v1.6 AC1",
+  "ISA": "v1.5",
+  "case_count": 62,
+  "reset_cases": 10,
+  "original_integrated_programs": 5,
+  "existing_independent_cases": 48,
+  "additional_cases": 9,
+  "frame_count": 1352,
+  "frame_depth": 2048,
+  "models": "Independent sequential ISA plus executable five-stage contract; never imported from DUT traces",
+  "cases": [
+    {
+      "id": 1,
+      "id_hex": "01",
+      "label": "all_ops",
+      "group": 1,
+      "origin": "Original integrated program",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 25,
+        "N": 16,
+        "S": 1,
+        "R": 2,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        5,
+        5,
+        5,
+        32
+      ],
+      "final_flags": [
+        1,
+        1,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 18,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 0,
+          "length": 27
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "id_hex": "02",
+      "label": "baseline",
+      "group": 1,
+      "origin": "Original integrated program",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 17,
+        "N": 10,
+        "S": 1,
+        "R": 1,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        8,
+        2,
+        8,
+        32
+      ],
+      "final_flags": [
+        1,
+        1,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 10,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 27,
+          "length": 19
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "id_hex": "03",
+      "label": "loop",
+      "group": 3,
+      "origin": "Original integrated program",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 30,
+        "N": 18,
+        "S": 0,
+        "R": 4,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        1,
+        1,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 6,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 46,
+          "length": 32
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "id_hex": "04",
+      "label": "memory_copy",
+      "group": 4,
+      "origin": "Original integrated program",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 15,
+        "N": 7,
+        "S": 2,
+        "R": 1,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        48879,
+        48879,
+        0,
+        32
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 7,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 78,
+          "length": 17
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "id_hex": "05",
+      "label": "copy_checksum",
+      "group": 4,
+      "origin": "Original integrated program",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 55,
+        "N": 35,
+        "S": 16,
+        "R": 0,
+        "stores": 8
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        4658,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 34,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 95,
+          "length": 57
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "id_hex": "06",
+      "label": "THREE_WRITERS_R0",
+      "group": 2,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 10,
+        "N": 6,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        6,
+        3,
+        0,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 5,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 152,
+          "length": 12
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "id_hex": "07",
+      "label": "LATEST_LOAD_MANY_CONSUMERS",
+      "group": 2,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 14,
+        "N": 9,
+        "S": 1,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        32768,
+        32768,
+        32768,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 8,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 164,
+          "length": 16
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "id_hex": "08",
+      "label": "STR_DATA_LOAD_W_BASE_M",
+      "group": 2,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 15,
+        "N": 8,
+        "S": 1,
+        "R": 1,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        48879,
+        33,
+        48879,
+        32
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 8,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 180,
+          "length": 17
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "id_hex": "09",
+      "label": "STR_DATA_M_BASE_W",
+      "group": 2,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 9,
+        "N": 5,
+        "S": 0,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        85,
+        33,
+        85,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 4,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 197,
+          "length": 11
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "id_hex": "0A",
+      "label": "LOAD_R0_RD_RS_SAME",
+      "group": 2,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 15,
+        "N": 7,
+        "S": 2,
+        "R": 1,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        33,
+        33,
+        0,
+        32
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 7,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 208,
+          "length": 17
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "id_hex": "0B",
+      "label": "FALSE_IMMEDIATE_RS",
+      "group": 2,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 10,
+        "N": 6,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        7,
+        65281,
+        255,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 5,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 225,
+          "length": 12
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "id_hex": "0C",
+      "label": "WB_ID_AND_OVERWRITES",
+      "group": 2,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 11,
+        "N": 7,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 6,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 237,
+          "length": 13
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "id_hex": "0D",
+      "label": "CMP_101_JZ",
+      "group": 3,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 12,
+        "N": 6,
+        "S": 0,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 6,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 250,
+          "length": 14
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "id_hex": "0E",
+      "label": "CMP_010_JZ",
+      "group": 3,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 11,
+        "N": 7,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        1,
+        85,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 6,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 264,
+          "length": 13
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "id_hex": "0F",
+      "label": "CMP_ACROSS_ALU_STORE_LOAD",
+      "group": 3,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 16,
+        "N": 9,
+        "S": 1,
+        "R": 1,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        1,
+        1,
+        0,
+        32
+      ],
+      "final_flags": [
+        1,
+        1,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 9,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 277,
+          "length": 18
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "id_hex": "10",
+      "label": "CMP_LOAD_JZ_W_FALLBACK",
+      "group": 3,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 11,
+        "N": 5,
+        "S": 0,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        65365,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 5,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 295,
+          "length": 13
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "id_hex": "11",
+      "label": "REFETCH_CANCELLED_HALT",
+      "group": 3,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 9,
+        "N": 3,
+        "S": 0,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 3,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 308,
+          "length": 11
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "id_hex": "12",
+      "label": "REFETCH_CANCELLED_STR",
+      "group": 3,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 11,
+        "N": 5,
+        "S": 0,
+        "R": 1,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        85,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 5,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 319,
+          "length": 13
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "id_hex": "13",
+      "label": "REFETCH_CANCELLED_RESERVED",
+      "group": 3,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 8,
+        "N": 1,
+        "S": 0,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 2,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 332,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "id_hex": "14",
+      "label": "LOAD_BEFORE_HALT",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 7,
+        "N": 3,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        4660,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 342,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "id_hex": "15",
+      "label": "LEGAL_STR_BEFORE_HALT",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 8,
+        "N": 4,
+        "S": 0,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        85,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 3,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 351,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "id_hex": "16",
+      "label": "MEM_FAULT_OVER_BRANCH",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 7,
+        "N": 2,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        1,
+        255,
+        0,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 2,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 361,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "id_hex": "17",
+      "label": "MEM_FAULT_OVER_JZ",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 7,
+        "N": 2,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        255,
+        0,
+        0
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 2,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 370,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "id_hex": "18",
+      "label": "MEM_FAULT_WITH_LOAD_USE",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 7,
+        "N": 2,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        255,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 2,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 379,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "id_hex": "19",
+      "label": "STR_BEFORE_MEM_FAULT",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 8,
+        "N": 3,
+        "S": 0,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        85,
+        0,
+        0,
+        255
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 3,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 388,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "id_hex": "1A",
+      "label": "STR_BEFORE_RESERVED",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 8,
+        "N": 3,
+        "S": 0,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        85,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 3,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 398,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "id_hex": "1B",
+      "label": "CONSECUTIVE_RESERVED",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 6,
+        "N": 1,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 1,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 408,
+          "length": 8
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "id_hex": "1C",
+      "label": "EA_UPPER_FAULT_NO_ALIAS",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 7,
+        "N": 2,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        85,
+        255,
+        0,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 2,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 416,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "id_hex": "1D",
+      "label": "EA_NEGATIVE_FAULT_NO_ALIAS",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 6,
+        "N": 1,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        85,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 1,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 425,
+          "length": 8
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "id_hex": "1E",
+      "label": "EA_MODULO_WRAP",
+      "group": 4,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 10,
+        "N": 6,
+        "S": 0,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        85,
+        65535,
+        85,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 5,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 433,
+          "length": 12
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "id_hex": "1F",
+      "label": "JZ_S8_LOW_PC_WRAP",
+      "group": 3,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 9,
+        "N": 2,
+        "S": 0,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 65410,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 445,
+          "length": 11
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "id_hex": "20",
+      "label": "FETCH_256_CORRECT_PATH",
+      "group": 5,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 9,
+        "N": 2,
+        "S": 0,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 256,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 456,
+          "length": 11
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "id_hex": "21",
+      "label": "FETCH_256_SQUASH",
+      "group": 3,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 11,
+        "N": 3,
+        "S": 0,
+        "R": 2,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 467,
+          "length": 13
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "id_hex": "22",
+      "label": "LONG_ALTERNATING_18_ROUNDS",
+      "group": 4,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 241,
+        "N": 183,
+        "S": 18,
+        "R": 18,
+        "stores": 18
+      },
+      "phase_count": 1,
+      "final_rf": [
+        19,
+        19,
+        0,
+        32
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 200,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 480,
+          "length": 243
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "id_hex": "23",
+      "label": "LONG_LOOP_MEMORY_CONSUMERS",
+      "group": 4,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 202,
+        "N": 153,
+        "S": 15,
+        "R": 15,
+        "stores": 15
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        0,
+        3,
+        32
+      ],
+      "final_flags": [
+        1,
+        1,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 14,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 723,
+          "length": 204
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "id_hex": "24",
+      "label": "FLAGS_CV_Z_LONG_LIFETIMES",
+      "group": 1,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 20,
+        "N": 12,
+        "S": 2,
+        "R": 1,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        32767,
+        1,
+        32769,
+        32
+      ],
+      "final_flags": [
+        1,
+        1,
+        1
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 12,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 927,
+          "length": 22
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "id_hex": "25",
+      "label": "IGNORED_FIELDS_BOTH_SIGNS",
+      "group": 1,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 16,
+        "N": 10,
+        "S": 0,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        255,
+        255,
+        0,
+        32
+      ],
+      "final_flags": [
+        1,
+        1,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 10,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 949,
+          "length": 18
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "id_hex": "26",
+      "label": "SUPP_MOV_ALU_TO_CMP",
+      "group": 2,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 11,
+        "N": 5,
+        "S": 0,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 5,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 967,
+          "length": 13
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "id_hex": "27",
+      "label": "SUPP_G1_INTERVENING_LOAD_STALL",
+      "group": 2,
+      "origin": "Existing independent fixture",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 10,
+        "N": 5,
+        "S": 1,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        33,
+        5,
+        33,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 4,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 980,
+          "length": 12
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "id_hex": "28",
+      "label": "DOC_ADD_ADD",
+      "group": 2,
+      "origin": "Existing independent fixture with real bootstrap",
+      "reset": 0,
+      "bootstrap_instructions": 3,
+      "predicted": {
+        "C": 10,
+        "N": 6,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        3,
+        2,
+        7,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 5,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 992,
+          "length": 12
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "id_hex": "29",
+      "label": "DOC_LOAD_STR",
+      "group": 2,
+      "origin": "Existing independent fixture with real bootstrap",
+      "reset": 0,
+      "bootstrap_instructions": 2,
+      "predicted": {
+        "C": 10,
+        "N": 5,
+        "S": 1,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        7,
+        33,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 4,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1004,
+          "length": 12
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "id_hex": "2A",
+      "label": "DOC_CMP_JZ",
+      "group": 3,
+      "origin": "Existing independent fixture with real bootstrap",
+      "reset": 0,
+      "bootstrap_instructions": 3,
+      "predicted": {
+        "C": 12,
+        "N": 6,
+        "S": 0,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        1,
+        1,
+        0,
+        32
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 6,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1016,
+          "length": 14
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "id_hex": "2B",
+      "label": "DOC_STR_HALT",
+      "group": 5,
+      "origin": "Existing independent fixture with real bootstrap",
+      "reset": 0,
+      "bootstrap_instructions": 3,
+      "predicted": {
+        "C": 9,
+        "N": 5,
+        "S": 0,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        48879,
+        33,
+        4660,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 4,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1030,
+          "length": 11
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "id_hex": "2C",
+      "label": "RESET_LOAD_USE",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 1,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 13,
+        "N": 5,
+        "S": 0,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 2,
+      "final_rf": [
+        85,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 6,
+      "frame_ranges": [
+        {
+          "base": 1041,
+          "length": 6
+        },
+        {
+          "base": 1047,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "id_hex": "2D",
+      "label": "RESET_REDIRECT",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 2,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 18,
+        "N": 9,
+        "S": 1,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 2,
+      "final_rf": [
+        85,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 11,
+      "frame_ranges": [
+        {
+          "base": 1056,
+          "length": 11
+        },
+        {
+          "base": 1067,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "id_hex": "2E",
+      "label": "RESET_DRAIN_HALT",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 3,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 22,
+        "N": 12,
+        "S": 1,
+        "R": 1,
+        "stores": 1
+      },
+      "phase_count": 2,
+      "final_rf": [
+        85,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 15,
+      "frame_ranges": [
+        {
+          "base": 1076,
+          "length": 15
+        },
+        {
+          "base": 1091,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "id_hex": "2F",
+      "label": "RESET_BEFORE_STORE",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 4,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 12,
+        "N": 4,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 2,
+      "final_rf": [
+        50618,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 5,
+      "frame_ranges": [
+        {
+          "base": 1100,
+          "length": 5
+        },
+        {
+          "base": 1105,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "id_hex": "30",
+      "label": "RESET_AFTER_STORE",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 5,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 13,
+        "N": 5,
+        "S": 0,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 2,
+      "final_rf": [
+        85,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 6,
+      "frame_ranges": [
+        {
+          "base": 1114,
+          "length": 6
+        },
+        {
+          "base": 1120,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "id_hex": "31",
+      "label": "RESET_HALT_WB",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 6,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 23,
+        "N": 12,
+        "S": 1,
+        "R": 1,
+        "stores": 1
+      },
+      "phase_count": 2,
+      "final_rf": [
+        85,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 16,
+      "frame_ranges": [
+        {
+          "base": 1129,
+          "length": 16
+        },
+        {
+          "base": 1145,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "id_hex": "32",
+      "label": "RESET_DRAIN_FAULT",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 7,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 11,
+        "N": 3,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 2,
+      "final_rf": [
+        50618,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 4,
+      "frame_ranges": [
+        {
+          "base": 1154,
+          "length": 4
+        },
+        {
+          "base": 1158,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "id_hex": "33",
+      "label": "RESET_FAULT_WB",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 8,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 12,
+        "N": 4,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 2,
+      "final_rf": [
+        50618,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 5,
+      "frame_ranges": [
+        {
+          "base": 1167,
+          "length": 5
+        },
+        {
+          "base": 1172,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "id_hex": "34",
+      "label": "RESET_HALTED",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 9,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 13,
+        "N": 5,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 2,
+      "final_rf": [
+        50618,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 6,
+      "frame_ranges": [
+        {
+          "base": 1181,
+          "length": 6
+        },
+        {
+          "base": 1187,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "id_hex": "35",
+      "label": "RESET_FAULTED",
+      "group": 6,
+      "origin": "Existing independent fixture",
+      "reset": 10,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 13,
+        "N": 4,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 2,
+      "final_rf": [
+        50618,
+        0,
+        0,
+        32
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 2,
+      "reset_after_cycle": 6,
+      "frame_ranges": [
+        {
+          "base": 1196,
+          "length": 6
+        },
+        {
+          "base": 1202,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "id_hex": "36",
+      "label": "ADD_SIGNED_POS_OVERFLOW",
+      "group": 1,
+      "origin": "Added arithmetic boundary",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 15,
+        "N": 8,
+        "S": 1,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        32768,
+        1,
+        32768,
+        32
+      ],
+      "final_flags": [
+        1,
+        0,
+        1
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 8,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1211,
+          "length": 17
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "id_hex": "37",
+      "label": "ADD_UNSIGNED_CARRY",
+      "group": 1,
+      "origin": "Added arithmetic boundary",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 15,
+        "N": 8,
+        "S": 1,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        1,
+        0,
+        32
+      ],
+      "final_flags": [
+        1,
+        1,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 8,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1228,
+          "length": 17
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "id_hex": "38",
+      "label": "SUB_SIGNED_OVERFLOW",
+      "group": 1,
+      "origin": "Added arithmetic boundary",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 15,
+        "N": 8,
+        "S": 1,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        32767,
+        1,
+        32767,
+        32
+      ],
+      "final_flags": [
+        1,
+        1,
+        1
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 8,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1245,
+          "length": 17
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "id_hex": "39",
+      "label": "SUB_UNSIGNED_BORROW",
+      "group": 1,
+      "origin": "Added arithmetic boundary",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 15,
+        "N": 8,
+        "S": 1,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        65535,
+        1,
+        65535,
+        32
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 8,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1262,
+          "length": 17
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "id_hex": "3A",
+      "label": "ADD_NEGATIVE_OVERFLOW",
+      "group": 1,
+      "origin": "Added arithmetic boundary",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 15,
+        "N": 8,
+        "S": 1,
+        "R": 1,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        0,
+        32768,
+        0,
+        32
+      ],
+      "final_flags": [
+        1,
+        1,
+        1
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 8,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1279,
+          "length": 17
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "id_hex": "3B",
+      "label": "U8_IMMEDIATE_HIGH_BIT",
+      "group": 1,
+      "origin": "Added immediate boundary",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 12,
+        "N": 8,
+        "S": 0,
+        "R": 0,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        383,
+        383,
+        127,
+        0
+      ],
+      "final_flags": [
+        0,
+        1,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 7,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1296,
+          "length": 14
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "id_hex": "3C",
+      "label": "RESERVED_F_PRECISE_STOP",
+      "group": 5,
+      "origin": "Added explicit Reserved F stop",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 7,
+        "N": 2,
+        "S": 0,
+        "R": 0,
+        "stores": 1
+      },
+      "phase_count": 1,
+      "final_rf": [
+        17,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 0,
+      "expected_fault": 1,
+      "stop_pc": 2,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1310,
+          "length": 9
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "id_hex": "3D",
+      "label": "DM_00_FF_S8_BOUNDARIES",
+      "group": 4,
+      "origin": "Added data address boundaries",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 16,
+        "N": 12,
+        "S": 0,
+        "R": 0,
+        "stores": 2
+      },
+      "phase_count": 1,
+      "final_rf": [
+        85,
+        170,
+        32769,
+        0
+      ],
+      "final_flags": [
+        0,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 11,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1319,
+          "length": 18
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "id_hex": "3E",
+      "label": "JZ_NEG128_HIGH_PC",
+      "group": 3,
+      "origin": "Added branch offset boundary",
+      "reset": 0,
+      "bootstrap_instructions": 0,
+      "predicted": {
+        "C": 13,
+        "N": 5,
+        "S": 0,
+        "R": 2,
+        "stores": 0
+      },
+      "phase_count": 1,
+      "final_rf": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "final_flags": [
+        1,
+        0,
+        0
+      ],
+      "expected_halt": 1,
+      "expected_fault": 0,
+      "stop_pc": 127,
+      "reset_after_cycle": null,
+      "frame_ranges": [
+        {
+          "base": 1337,
+          "length": 15
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "profile": 0,
+      "mask": "3fffffffffffffff",
+      "count": 62
+    },
+    {
+      "profile": 1,
+      "mask": "07e0001800000003",
+      "count": 10
+    },
+    {
+      "profile": 2,
+      "mask": "000001e000000fe0",
+      "count": 11
+    },
+    {
+      "profile": 3,
+      "mask": "200002014007f004",
+      "count": 12
+    },
+    {
+      "profile": 4,
+      "mask": "1000000620000018",
+      "count": 6
+    },
+    {
+      "profile": 5,
+      "mask": "080004009ff80000",
+      "count": 13
+    },
+    {
+      "profile": 6,
+      "mask": "001ff80000000000",
+      "count": 10
+    },
+    {
+      "profile": 7,
+      "mask": "000000000000001f",
+      "count": 5
+    },
+    {
+      "profile": 8,
+      "mask": "0000000000000001",
+      "count": 1
+    },
+    {
+      "profile": 9,
+      "mask": "0000000000000002",
+      "count": 1
+    },
+    {
+      "profile": 10,
+      "mask": "0000000000000004",
+      "count": 1
+    },
+    {
+      "profile": 11,
+      "mask": "0000000000000008",
+      "count": 1
+    },
+    {
+      "profile": 12,
+      "mask": "0000000000000010",
+      "count": 1
+    },
+    {
+      "profile": 13,
+      "mask": "0000000000000000",
+      "count": 0
+    },
+    {
+      "profile": 14,
+      "mask": "0000000000000000",
+      "count": 0
+    },
+    {
+      "profile": 15,
+      "mask": "0000000000000000",
+      "count": 0
+    }
+  ],
+  "note": "Applied stall count excludes raw dependency suppressed by a higher-priority fault.",
+  "core_rtl_sha256": {
+    "addsub16_cla.v": "eaf1e0c0048e34a2f93feb1414f5dede55d49b140d40f3ef777cd88d1707d743",
+    "alu16.v": "ac1e94a66ee28698f906da1927b50c96b80f3b04989b3c75b9cf6df5dde509e9",
+    "branch_target16.v": "7c48a5e0e8af99cccf66c6111b78f99e0fc8f096802e2d1c122fb7a04cb2739e",
+    "cla16.v": "8d3221021088d0362faf8cb4e39128d0bc2e8b6e145dfe30a5f11d1e44218d42",
+    "cla4_pg.v": "31434ab4794c155a4ad2f439b85bfbc0cf6216e86e1921f771d7b168d4e0fab7",
+    "datapath_core.sv": "f33f9e0f22ae4a44fa42c1384ae8b4ff64eb107de125684b22f3d1fd830b1999",
+    "flags_reg.v": "fe0abc775c5a99ec4a77ad2bf45a750c1fe9d9cf0fd9bfe65ceab96d46eb50ac",
+    "imm_ext16.v": "9d0c17270462f619dff7a9f19cb618b7a6f482d8d2ddce76d9bd77fbca139844",
+    "isa_decode.v": "a8efdeccedd1df86fbebd12db7adbd75fc20cef9dca1e947ab5596e4f28cb5a2",
+    "operand_forward.v": "30513341d5b60a4393a1784dcc0cb756fd251206655a458f2e2c17e01d1faa65",
+    "pc16.v": "969f0729a1f09740bc9627294ba7f0d8e39f3eaa9f0071504455b42b45405a38",
+    "regfile4x16.v": "06a3cb9622b766909a141c6dce572ea8d41e62fd91c7a44214dfa284e45a1029",
+    "sync_memories.v": "55b3b6fcac5c6fa556b769037282e58bae54bf9c46f7de622e22825ff7f170bf"
+  },
+  "timing_anchors": {
+    "eligible_fixtures": 34,
+    "cycle_assertions": 18,
+    "stall_assertions": 33
+  },
+  "semantic_checks": "Exact complete event/store lengths; reset prefixes, final/stop state and physical-store age independently checked"
+}

@@ -2,6 +2,8 @@
 
 当前正式文档为 **AC1架构版r5语言整理版**，CPU v1.6、ISA v1.5，课程目标EES-331（xc7z020clg484-1）。本版重排说明顺序、集中历史资料并润色因果关系；默认生产核心、两个隔离候选、流水时序和已有验证结果保持不变。Pre4、Pre5及旧快照保留原版本语义。
 
+本目录维护 AC1 核心规格和历史验收。当前期末报告、Vivado 2026.1 教师版验证与 MMCM 复建分别见 [期末文档](../docs/final-report/README.md)、[实验记录](../docs/verification/README.md)及[EES-331 示例](../examples/ees331/README.md)。
+
 ## 阅读与源码
 
 `main`维护当前文档；冻结标签`cpu-v1.6-ac1-ees331-verified`仍保留已验收CPU及文档r4。r5延续该实现和验收范围。历史机器码按附录A的v1.4→v1.5迁移说明查阅。
@@ -52,7 +54,7 @@ python -B -X utf8 .\Vivado\run_independent.py --cases C:\Temp\cpu_cases_new
 
 `run_system.py --test project`已验证该Tcl的创建和实际仿真路径。新attempt保留XPR、源码及相对programs镜像；打开输出记录中的project/cpu_system.xpr可以查看。本机原执行临时目录中的工程也保留。完整快照移动时须一起移动rtl、tb、programs、constraints和project，不能只复制XPR。更换程序后新建工程，避免用旧镜像副本。
 
-## 当前验收范围
+## 核心基线验收
 
 阶段0固定7753502与2947份历史文件；阶段1固定独立生成及统一工具，提交76950d1；阶段2添加最小系统与被动观测。原五级组织和ISA保持：STR只在MEM写一次、WB保留标签；JUMP/JZ在EX重定向后继续推进；HALT/故障标记在原WB排空边沿停止。reset禁止写入并清观测状态，保留DM。
 

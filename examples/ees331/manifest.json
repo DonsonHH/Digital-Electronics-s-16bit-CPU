@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "canonical_core": {
+    "root": "CPU核心设计/Vivado/rtl",
+    "files": {
+      "addsub16_cla.v": "eaf1e0c0048e34a2f93feb1414f5dede55d49b140d40f3ef777cd88d1707d743",
+      "alu16.v": "ac1e94a66ee28698f906da1927b50c96b80f3b04989b3c75b9cf6df5dde509e9",
+      "branch_target16.v": "7c48a5e0e8af99cccf66c6111b78f99e0fc8f096802e2d1c122fb7a04cb2739e",
+      "cla16.v": "8d3221021088d0362faf8cb4e39128d0bc2e8b6e145dfe30a5f11d1e44218d42",
+      "cla4_pg.v": "31434ab4794c155a4ad2f439b85bfbc0cf6216e86e1921f771d7b168d4e0fab7",
+      "datapath_core.sv": "f33f9e0f22ae4a44fa42c1384ae8b4ff64eb107de125684b22f3d1fd830b1999",
+      "flags_reg.v": "fe0abc775c5a99ec4a77ad2bf45a750c1fe9d9cf0fd9bfe65ceab96d46eb50ac",
+      "imm_ext16.v": "9d0c17270462f619dff7a9f19cb618b7a6f482d8d2ddce76d9bd77fbca139844",
+      "isa_decode.v": "a8efdeccedd1df86fbebd12db7adbd75fc20cef9dca1e947ab5596e4f28cb5a2",
+      "operand_forward.v": "30513341d5b60a4393a1784dcc0cb756fd251206655a458f2e2c17e01d1faa65",
+      "pc16.v": "969f0729a1f09740bc9627294ba7f0d8e39f3eaa9f0071504455b42b45405a38",
+      "regfile4x16.v": "06a3cb9622b766909a141c6dce572ea8d41e62fd91c7a44214dfa284e45a1029",
+      "sync_memories.v": "55b3b6fcac5c6fa556b769037282e58bae54bf9c46f7de622e22825ff7f170bf"
+    }
+  },
+  "archive_notes": "Selected source, image pairs, configuration readbacks and original trace records. build_board.tcl has repo-specific source staging.",
+  "archived_files": [
+    {
+      "path": "docs/verification/data/board/f100_frequency.tsv",
+      "bytes": 2341,
+      "sha256": "ffbd4565342e98d6522deea4c0c9aeccfacc79299cfb3b5cf923223c5b5343ba"
+    },
+    {
+      "path": "docs/verification/data/board/f100_profiles.tsv",
+      "bytes": 10261,
+      "sha256": "09b5a1eec2556c908e33b34bb39efb5f07e40d81906d02f862d735ea19357faf"
+    },
+    {
+      "path": "docs/verification/data/board/f100_repeats.tsv",
+      "bytes": 9446,
+      "sha256": "2051f836326e5a6f17e9e9b914de798bc7acfd88e32d90d9bd153599d8355302"
+    },
+    {
+      "path": "docs/verification/data/board/f110_frequency.tsv",
+      "bytes": 2341,
+      "sha256": "cfde0cd5626f558e1b88cc1c733df4f567dc27b1512f8b5e77b933d54ba735a1"
+    },
+    {
+      "path": "docs/verification/data/board/f110_profiles.tsv",
+      "bytes": 10261,
+      "sha256": "883b0d3f0e7727e7592db3216ef264bba040ac616e55df0ffbb22c1ee9ac092c"
+    },
+    {
+      "path": "docs/verification/data/board/f110_repeats.tsv",
+      "bytes": 9446,
+      "sha256": "7a5f08a9cfdc9b3320e0920bdbfc955a60adb2261e42833a7b326bc47a78b735"
+    },
+    {
+      "path": "docs/verification/data/board/f115_frequency.tsv",
+      "bytes": 2341,
+      "sha256": "8f6c3d8e4043f19ee2c6d02b1ee29a5e010a73992c8222eb3289597bae303773"
+    },
+    {
+      "path": "docs/verification/data/board/f115_profiles.tsv",
+      "bytes": 10261,
+      "sha256": "8180c29f131b88010a5f73ce1067bbdbc7d2f60afdbc575ce17461a50fd12f1a"
+    },
+    {
+      "path": "docs/verification/data/board/f115_repeats.tsv",
+      "bytes": 9446,
+      "sha256": "47e20b801d98fee7ed519869f08e14199feee53b61837ccbf9b92eb7e9ea69a6"
+    },
+    {
+      "path": "docs/verification/data/board/physical_s1.tsv",
+      "bytes": 938,
+      "sha256": "0128dc94ebd1ecf8f933be9e73a08efac80b5584a451574f079fa72960a4f789"
+    },
+    {
+      "path": "docs/verification/data/sta/candidate_sweep.csv",
+      "bytes": 869,
+      "sha256": "bd6e1583fdca3735557ffa4a67f24b26cba4d6bd79f99edd740683714961dfc7"
+    },
+    {
+      "path": "docs/verification/data/sta/static_sweep.csv",
+      "bytes": 2312,
+      "sha256": "a90bd7874cc04653e4125b67bc656c64685b03ea6b02e9ea8c72b333445cd461"
+    },
+    {
+      "path": "docs/verification/data/xsim/board_display_2026_1.csv",
+      "bytes": 15090,
+      "sha256": "d88dcd8e90caa5e4fd214a3d70ae8d7ae5047edee14c15fb92c86a5f3f873368"
+    },
+    {
+      "path": "docs/verification/data/xsim/five_program_pc.csv",
+      "bytes": 7519,
+      "sha256": "c815912abf0f333710ab02f6c7bfb64c3094ec8060e364344448c213b6ea191d"
+    },
+    {
+      "path": "docs/verification/data/xsim/teacher_frame_results.csv",
+      "bytes": 1587,
+      "sha256": "178164e6a2a9f87376f45af59ee9b4e7e9665e3ea69492636a50258c6d1a3ace"
+    },
+    {
+      "path": "examples/ees331/board_demo.tcl",
+      "bytes": 11521,
+      "sha256": "bd8199402793907feb669047f69d2a22157aac07409bc22a6c288baaf9acacc0"
+    },
+    {
+      "path": "examples/ees331/expected.tcl",
+      "bytes": 2737,
+      "sha256": "f950113c883a2f150c3ef678ecfbd17c6f3ece2241534d9133cf9efa4f1f115d"
+    },
+    {
+      "path": "examples/ees331/images/f100/board_frequency.bit",
+      "bytes": 4045777,
+      "sha256": "6f3cc2bed6f44589b1e2789c2a996559b4dcf3fd53fa099a213e27b11d8fd27b"
+    },
+    {
+      "path": "examples/ees331/images/f100/board_frequency.ltx",
+      "bytes": 139870,
+      "sha256": "f7900cc0e10bc6c43a692ef2cfcdec262764e5cb19e7a453827f6e2b03f7cb07"
+    },
+    {
+      "path": "examples/ees331/images/f100/clock_readback.tsv",
+      "bytes": 498,
+      "sha256": "b368aec8d7f026abcf341e5dd20bcfc2e91889f582b2501523d4b27d7ec7e873"
+    },
+    {
+      "path": "examples/ees331/images/f110/board_frequency.bit",
+      "bytes": 4045777,
+      "sha256": "f90dcda6230d696910056b7de91a93dc87cc59b7c4761fe40c549a9548775e67"
+    },
+    {
+      "path": "examples/ees331/images/f110/board_frequency.ltx",
+      "bytes": 139870,
+      "sha256": "6504ba9f9d30f272ee31e03db0fc0c6cf19d8db126ee42ecbdaac946f150e93b"
+    },
+    {
+      "path": "examples/ees331/images/f110/clock_readback.tsv",
+      "bytes": 498,
+      "sha256": "94fd820323b45250384f9fd755bd3c1e54ae718fe82617182437c4d77d7c2ca5"
+    },
+    {
+      "path": "examples/ees331/images/f115/board_frequency.bit",
+      "bytes": 4045777,
+      "sha256": "52aea30311600bb0b3a0fba0a463fce7999c32c8f92244ad776091d5befb55c6"
+    },
+    {
+      "path": "examples/ees331/images/f115/board_frequency.ltx",
+      "bytes": 139870,
+      "sha256": "ce1fb58ec9fbdeeb3f5921fcda148a0c256001eb75302617948ef1938234afca"
+    },
+    {
+      "path": "examples/ees331/images/f115/clock_readback.tsv",
+      "bytes": 498,
+      "sha256": "5d7125779a2d2c63db25ad790f2b2647a59e148db6429cf371915e7ce7ba6237"
+    },
+    {
+      "path": "examples/ees331/programs/all_ops.asm",
+      "bytes": 1030,
+      "sha256": "bc2f6f0fd9fd8570c4046fa21d47dadc25b55fb454c13a0f02fd64a38556b705"
+    },
+    {
+      "path": "examples/ees331/programs/all_ops_dm.mem",
+      "bytes": 1536,
+      "sha256": "af1846335f4af5a7e0e9a0c4543c94429971014cd644091fdca6beacd52a5423"
+    },
+    {
+      "path": "examples/ees331/programs/all_ops_im.mem",
+      "bytes": 1536,
+      "sha256": "c80a5c2c049db8c8c1fd822d00b2293e5720e569433920b733ffb5b2d6757d23"
+    },
+    {
+      "path": "examples/ees331/programs/baseline.asm",
+      "bytes": 671,
+      "sha256": "acf08af290ee6059f241660964428e347a0fca3cb1d8052d372557ff8afe4548"
+    },
+    {
+      "path": "examples/ees331/programs/baseline_dm.mem",
+      "bytes": 1536,
+      "sha256": "af1846335f4af5a7e0e9a0c4543c94429971014cd644091fdca6beacd52a5423"
+    },
+    {
+      "path": "examples/ees331/programs/baseline_im.mem",
+      "bytes": 1536,
+      "sha256": "38bf56a5500ad274a69c91192147478d9fa8331ad56d1b91c686409d71763c19"
+    },
+    {
+      "path": "examples/ees331/programs/copy_checksum.asm",
+      "bytes": 1891,
+      "sha256": "60798a52e45a8d3b8a3542ef26cc024290e16622008edbed7a4b94d8c5badc2f"
+    },
+    {
+      "path": "examples/ees331/programs/copy_checksum_dm.mem",
+      "bytes": 1536,
+      "sha256": "197f1fe2407894679b9923c2a57e767eb7da5d09c232431ed09bdbf0a2d9889b"
+    },
+    {
+      "path": "examples/ees331/programs/copy_checksum_im.mem",
+      "bytes": 1536,
+      "sha256": "36fe5e15d7e041a8418829140e97784c7dc971ba16bf73ed120c9cc75fb9440b"
+    },
+    {
+      "path": "examples/ees331/programs/loop.asm",
+      "bytes": 487,
+      "sha256": "7cd1b51c674df27a77497e84de0ddd73dae4245e080d6acfc6fa284c24653768"
+    },
+    {
+      "path": "examples/ees331/programs/loop_dm.mem",
+      "bytes": 1536,
+      "sha256": "af1846335f4af5a7e0e9a0c4543c94429971014cd644091fdca6beacd52a5423"
+    },
+    {
+      "path": "examples/ees331/programs/loop_im.mem",
+      "bytes": 1536,
+      "sha256": "ec81320f9c6fdcd4c63f56ea33aa9cea3e023596e96c10ccc402a80abffe86ee"
+    },
+    {
+      "path": "examples/ees331/programs/memory_copy.asm",
+      "bytes": 548,
+      "sha256": "ca868fbc6b023603a2929b2c4d65fc7874b1534da757f4004e6cac9241864779"
+    },
+    {
+      "path": "examples/ees331/programs/memory_copy_dm.mem",
+      "bytes": 1536,
+      "sha256": "ca36731723920c2fcb350723f21233b3701d872c7a289097cc3b6d0e263baeea"
+    },
+    {
+      "path": "examples/ees331/programs/memory_copy_im.mem",
+      "bytes": 1536,
+      "sha256": "e397ed9d3d8242a9d8083783780e668a83c359f5f132fcce77df14b4222650eb"
+    },
+    {
+      "path": "examples/ees331/source/constraints/ees331.xdc",
+      "bytes": 2607,
+      "sha256": "0c4b8ee126926a54131c1f2a45107658564f9df631bd7aeb6d194fba04e6a395"
+    },
+    {
+      "path": "examples/ees331/source/constraints/human_io.xdc",
+      "bytes": 358,
+      "sha256": "35b2c58bf5a7b023fcafab84ac6718758e67f6f98e37603c1595876b857d89e1"
+    },
+    {
+      "path": "examples/ees331/source/data/case_list.csv",
+      "bytes": 2707,
+      "sha256": "8c848c29d3b070cd71ffd0ee912ac7e05fe9eebc25412d1a8d7804a2a938443d"
+    },
+    {
+      "path": "examples/ees331/source/data/suite_final_dm.mem",
+      "bytes": 196608,
+      "sha256": "151d1e2af68a47c026ef227206753934dffb5174a32e9e20cad6700e53e7849c"
+    },
+    {
+      "path": "examples/ees331/source/data/suite_frames.mem",
+      "bytes": 208896,
+      "sha256": "e6e327346b44b40827095b6740201a4b8a57d749f957e81a518d6dbb0e83777e"
+    },
+    {
+      "path": "examples/ees331/source/data/suite_im.mem",
+      "bytes": 98304,
+      "sha256": "86d626b42a12cfcabf01001f1c4f1265ec976ae015ffbf03183f5dede8767b8f"
+    },
+    {
+      "path": "examples/ees331/source/data/suite_initial_dm.mem",
+      "bytes": 98304,
+      "sha256": "28959f06fe90fb98a5dc644afe046f83ac54cb1224484fcea9d14dfefa525faf"
+    },
+    {
+      "path": "examples/ees331/source/data/suite_manifest.json",
+      "bytes": 49262,
+      "sha256": "b6f5519f242d8e74b8cb682c6d9f5884eec7ecb71238e0e5acddabda0acc5ac5"
+    },
+    {
+      "path": "examples/ees331/source/data/suite_meta.mem",
+      "bytes": 10496,
+      "sha256": "207491c2065b273d05023b7125bfe050c084dcf4ba4814c4b98589ebd8b6880a"
+    },
+    {
+      "path": "examples/ees331/source/data/suite_profiles.mem",
+      "bytes": 352,
+      "sha256": "ec6eeb5619d6c2593f988634790fd52e9c8a11592368c7f93fe929ee6f7251ea"
+    },
+    {
+      "path": "examples/ees331/source/rtl/frequency_runtime.sv",
+      "bytes": 4591,
+      "sha256": "cb6b3bfa54339aa0c12e1b2ab6e53247119ea2ec484ffc84e307abcfc7859f4d"
+    },
+    {
+      "path": "examples/ees331/source/rtl/sevenseg_scan.sv",
+      "bytes": 1369,
+      "sha256": "34a2958cb8b61616a42f811ec1bf7ec6482bb5b3079ac38807d96cf0c981d1dc"
+    },
+    {
+      "path": "examples/ees331/source/rtl/teacher_config.svh",
+      "bytes": 79,
+      "sha256": "4255a96587252f973fc94f54be011fc3869080861739c0a294e90cebd0f7e4d5"
+    },
+    {
+      "path": "examples/ees331/source/rtl/teacher_engine.sv",
+      "bytes": 9994,
+      "sha256": "e27f5975cd3c17fd75fc116c264cee8a9b544d83ae670e45cb2cc0018332d266"
+    },
+    {
+      "path": "examples/ees331/source/rtl/teacher_peripherals.sv",
+      "bytes": 5023,
+      "sha256": "71dd73fd25f2864f39728f5200326c4048370c9c8830ca32f22791397773f9f0"
+    },
+    {
+      "path": "examples/ees331/source/rtl/teacher_system.sv",
+      "bytes": 3529,
+      "sha256": "48c658af61b4d5b8483f5cac1b69cfbe4bf568bcba16b7d0430f088f518bfe25"
+    },
+    {
+      "path": "examples/ees331/source/tb/f100/tb_teacher_frequency.sv",
+      "bytes": 5328,
+      "sha256": "daefe41a156292ebdfdfa341b2aab70d28e8f580363500e2b8f8e482c9c4227f"
+    },
+    {
+      "path": "examples/ees331/source/tb/f110/tb_teacher_frequency.sv",
+      "bytes": 5328,
+      "sha256": "71ab51935a4d198408d8f3ae1db0405c584280e5c90362d6899ba3b2831b9deb"
+    },
+    {
+      "path": "examples/ees331/source/tb/f115/tb_teacher_frequency.sv",
+      "bytes": 5328,
+      "sha256": "e465af929ff8d362dd4ab2b0f313b1a732c2666b8c46c74337295213715764f8"
+    }
+  ]
+}
