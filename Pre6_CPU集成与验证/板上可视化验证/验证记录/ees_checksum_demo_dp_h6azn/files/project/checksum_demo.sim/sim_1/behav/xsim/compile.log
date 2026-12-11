@@ -1,0 +1,7 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/rtl/checksum_display.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module checksum_display
+INFO: [VRFC 10-311] analyzing module ees331_sevenseg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/tb/tb_display_pins.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_display_pins
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

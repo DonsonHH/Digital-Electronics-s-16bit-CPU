@@ -1,0 +1,169 @@
+DESKTOP_JOB_BOUND kill_on_close=1 revision=job1
+DESKTOP_WRAPPER_PID 29988
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Nov  4 20:27:08 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source tools/build.tcl
+# set root [file dirname [file dirname [file normalize [info script]]]]
+# set mode [lindex $argv 0]
+# if {[catch {
+#     if {[version -short] ne "2025.2"} {error "Vivado 2025.2 required"}
+#     create_project checksum_demo [file join $root project] -part xc7z020clg484-1
+#     set_property target_language Verilog [current_project]
+#     set_property simulator_language Mixed [current_project]
+#     set_param general.maxThreads 4
+#     set files {}
+#     foreach f [concat [glob [file join $root rtl *.v]] [glob [file join $root rtl *.sv]]] {
+#         if {[file tail $f] in {pre6_cpu_top.v pre6_ees331_top.sv}} {continue}
+#         lappend files $f
+#     }
+#     add_files -norecurse $files
+#     add_files -norecurse [glob [file join $root data *.mem]]
+#     create_ip -name vio -vendor xilinx.com -library ip -version 3.0 -module_name demo_vio
+#     set_property -dict [list CONFIG.C_NUM_PROBE_IN {4} CONFIG.C_PROBE_IN0_WIDTH {256} CONFIG.C_PROBE_IN1_WIDTH {160} CONFIG.C_PROBE_IN2_WIDTH {64} CONFIG.C_PROBE_IN3_WIDTH {32} CONFIG.C_NUM_PROBE_OUT {1} CONFIG.C_PROBE_OUT0_WIDTH {1} CONFIG.C_PROBE_OUT0_INIT_VAL {0x0} CONFIG.C_EN_PROBE_IN_ACTIVITY {0}] [get_ips demo_vio]
+#     generate_target all [get_ips demo_vio]
+#     add_files -fileset sim_1 -norecurse [glob [file join $root tb *.sv]]
+#     set_property top checksum_demo_top [get_filesets sources_1]
+#     set bench tb_checksum_demo
+#     if {$mode eq "negative"} {set bench tb_checker_negative}
+#     if {$mode eq "display"} {set bench tb_display_pins}
+#     set_property top $bench [get_filesets sim_1]
+#     set_property xsim.simulate.runtime 0ns [get_filesets sim_1]
+#     update_compile_order -fileset sources_1
+#     update_compile_order -fileset sim_1
+#     launch_simulation -mode behavioral
+#     log_wave -r /*
+#     run all
+#     close_sim
+#     puts "DEMO_BEHAVIORAL_COMPLETE top=$bench"
+#     if {$mode eq "full"} {
+#         add_files -fileset constrs_1 -norecurse [file join $root constraints ees331_demo.xdc]
+#         add_files -fileset constrs_1 -norecurse [file join $root constraints human_io.xdc]
+#         set_property USED_IN_SYNTHESIS false [get_files *human_io.xdc]
+#         set_property AUTO_INCREMENTAL_CHECKPOINT 0 [get_runs synth_1]
+#         launch_runs synth_1 -jobs 4
+#         wait_on_run synth_1
+#         if {[get_property PROGRESS [get_runs synth_1]] ne "100%"} {error "Synthesis failed"}
+#         set fh [open [file join $root project checksum_demo.runs synth_1 runme.log] r]
+#         set synth_log [read $fh];close $fh
+#         if {[regexp {(?m)^CRITICAL WARNING:|^ERROR:} $synth_log]} {error "Synthesis has an error or critical warning"}
+#         launch_runs impl_1 -to_step route_design -jobs 4
+#         wait_on_run impl_1
+#         if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {error "Routing failed"}
+#         open_run impl_1
+#         if {[llength [get_pins -hier -regexp {^.*/request_sync_reg\[0\]/D$}]]!=1 ||
+#             [llength [get_pins -hier -regexp {^.*/sw_meta_reg\[[0-9]+\]/D$}]]!=4} {error "First synchronizer exception targets changed"}
+#         file mkdir [file join $root reports]
+#         report_timing_summary -delay_type min_max -report_unconstrained -file [file join $root reports timing.rpt]
+#         report_timing -delay_type max -max_paths 10 -file [file join $root reports critical_paths.rpt]
+#         report_utilization -hierarchical -file [file join $root reports utilization.rpt]
+#         report_drc -file [file join $root reports drc.rpt]
+#         report_route_status -file [file join $root reports route.rpt]
+#         report_power -file [file join $root reports power.rpt]
+#         set setup [get_property SLACK [get_timing_paths -delay_type max -max_paths 1]]
+#         set hold [get_property SLACK [get_timing_paths -delay_type min -max_paths 1]]
+#         set violations [get_drc_violations -quiet -filter {SEVERITY == Error}]
+#         if {$setup<0 || $hold<0 || [llength $violations]} {error "Gate failed setup=$setup hold=$hold DRCerrors=[llength $violations]"}
+#         write_debug_probes -force [file join $root reports checksum_demo.ltx]
+#         write_bitstream -force [file join $root reports checksum_demo.bit]
+#         puts "DEMO_ROUTED_PASS setup=$setup hold=$hold"
+#     }
+#     close_project
+#     puts "DEMO_FLOW_COMPLETE mode=$mode"
+# } message options]} {
+#     puts "DEMO_FLOW_FAILED=$message"
+#     puts [dict get $options -errorinfo]
+#     exit 1
+# }
+create_project: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 535.316 ; gain = 220.617
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2025.2/Vivado/data/ip'.
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'demo_vio'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'demo_vio'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'demo_vio'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'demo_vio'...
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Wed Nov  4 20:27:23 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_display_pins'
+INFO: [Vivado 12-5698] Checking validity of IPs in the design for the 'XSim' simulator...
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim'
+INFO: [Vivado 12-13660] Precompiled IP simulation library mode is enabled (default). The design IP libraries will be referenced from the compiled library path. Please note that if the precompiled version of the library is not found from the path or the IP is in locked state, then the library source files for these IPs will be compiled locally as part of the compile order.
+INFO: [Vivado 12-4795] Using compiled simulation libraries for IPs
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/AMDDesignTools/2025.2/Vivado/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File 'C:/AMDDesignTools/2025.2/Vivado/data/xsim/xsim.ini' copied to run dir:'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_display_pins' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim/dut_dm.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim/dut_im.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim/expected_store.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim/expected_wb.mem'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj tb_display_pins_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/rtl/checksum_display.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module checksum_display
+INFO: [VRFC 10-311] analyzing module ees331_sevenseg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/tb/tb_display_pins.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_display_pins
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 4 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot tb_display_pins_behav xil_defaultlib.tb_display_pins xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 4 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot tb_display_pins_behav xil_defaultlib.tb_display_pins xil_defaultlib.glbl -log elaborate.log 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.ees331_sevenseg(SLOT_CYCLES=10)
+Compiling module xil_defaultlib.tb_display_pins
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_display_pins_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '2' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/project/checksum_demo.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_display_pins_behav -key {Behavioral:sim_1:Functional:tb_display_pins} -tclbatch {tb_display_pins.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_display_pins.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 0ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_display_pins_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 0ns
+launch_simulation: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 584.547 ; gain = 16.863
+DISPLAY_PINS_PASS glyphs=16 digits=8 sampled_active_slots=256
+$finish called at time : 5 us : File "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_dp_h6azn/tb/tb_display_pins.sv" Line 39
+INFO: [Simtcl 6-16] Simulation closed
+DEMO_BEHAVIORAL_COMPLETE top=tb_display_pins
+DEMO_FLOW_COMPLETE mode=display
+# exit 0
+INFO: [Common 17-206] Exiting Vivado at Wed Nov  4 20:27:31 2026...
+DESKTOP_EXIT 0

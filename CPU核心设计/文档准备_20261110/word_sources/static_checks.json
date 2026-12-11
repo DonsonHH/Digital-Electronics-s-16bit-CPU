@@ -1,0 +1,18 @@
+{
+  "status": "STATIC_WORD_CHECKS_PASS_VISUAL_QA_SEPARATE",
+  "chapters": [
+    "设计目标与指令契约",
+    "数据通路与状态边界",
+    "流水控制与跨级协调",
+    "系统集成与验证结果",
+    "版本演进与证据索引",
+    "复现与维护",
+    "参考资料"
+  ],
+  "tables": 51,
+  "figures": 12,
+  "reference_fields": 62,
+  "toc_entries": 76,
+  "section_count": 3,
+  "hardware_access_performed": false
+}

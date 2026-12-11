@@ -1,0 +1,30 @@
+{
+  "status": "DELIVERY_CONTENT_AND_EVIDENCE_PASS",
+  "requirements": {
+    "unchanged_core_and_ISA": true,
+    "synchronous_pipeline_timing_unchanged": true,
+    "simulation_before_programming": true,
+    "setup_hold_and_DRC_gate": true,
+    "real_board_checksum_checker": true,
+    "physical_LED_digits_and_S1_user_confirmed": true,
+    "nine_suites_rerun": true,
+    "independent48_rerun": true,
+    "negative_checker_corruptions_rejected": 13,
+    "main_slides": 19,
+    "backup_slides": 8,
+    "script_matches_all_main_notes": true
+  },
+  "files": {
+    "Pre6_Group2_板上验证更新版.pptx": "034cda507ca33d7189159aec3905bb8c172ed47bb73ce451caac2430b384c879",
+    "Pre6_英文讲稿与板上演示.docx": "12facbb2c4db09eead3ec712f50a0e6673ed9279457e14cafb673ff34c7371d8",
+    "板上可视化验证\\已验收镜像\\checksum_demo.bit": "fee2eb71cfbb5824d43058d51191fb804e2da37229a7afc8f6aacc510c918b55",
+    "板上可视化验证\\已验收镜像\\checksum_demo.ltx": "ecbc471dde234c65cad28677558474bfd73c50b1165d205c71a75d8215182751"
+  },
+  "limitations": [
+    "Not exhaustive CPU verification",
+    "Other four programs freshly rerun in XSim; prior board receipts remain historical",
+    "Instruction image is fixed checksum; DIP changes display page only",
+    "No external DDR/cache, no Fmax search, no measured power or wall-clock timer",
+    "RF display is a committed-write shadow, not an independent RF read port"
+  ]
+}

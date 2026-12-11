@@ -1,0 +1,15 @@
+双击 Open_Baseline_Waves.cmd，在独立 Vivado 窗口打开三个波形标签。
+Baseline_Overview：程序执行总览与最终停止。
+Baseline_C9_LoadUse：225 ns 边沿前的 load-use / store，及下一拍 EX bubble。
+Baseline_C12_Branch：255 ns 边沿前的 CMP→JZ，及随后年轻槽取消。
+
+本文件夹来自 2026-11-04 新执行的 Baseline 行为仿真，PASS：
+C=17，N=10，S=1，R=1，stores=1；RF=(8,2,8,32)，Z/C/V=1/1/0。
+结果归档：../Vivado/验证记录/pre6_r3_5ksnb46q。
+打开入口仅回看新生成的 WDB，不会重新仿真、连接板卡或烧录。
+
+标记表示 Testbench 的采样上升沿；边沿前读本拍控制，边沿后读下一拍流水状态。
+C9 采样边沿 225 ns，C12 为 255 ns，C17 为 305 ns。
+截图左侧 Value 是黄色光标时刻的值，并非整张图所有时段的值。
+各级 PC 必须与同级 valid 一起读；无效槽可以保留旧 PC。
+clk 周期 10 ns，即 100 MHz；仿真起始复位不计入 C。

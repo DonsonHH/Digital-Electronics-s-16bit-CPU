@@ -1,0 +1,22 @@
+{
+  "status": "FINAL_VISUAL_REVIEW_COMPLETE",
+  "reviewer": "Codex visual inspection; not a human rehearsal",
+  "PPT_main": 19,
+  "PPT_backup": 8,
+  "PPT_native_rendered": 27,
+  "Word_native_rendered_pages": 11,
+  "render_methods": [
+    "Microsoft PowerPoint native export / private save-reopen",
+    "Microsoft Word native PDF export + PDF page images"
+  ],
+  "bundled_docx_renderer": "Unavailable: LibreOffice not installed; native Word used instead",
+  "repairs": [
+    "Source candidate chart series-label references corrected without changing values",
+    "Original FSM arrows redrawn from unchanged RTL",
+    "Coverage table overflow removed",
+    "Word orphan cue and short overflow page repaired"
+  ],
+  "timing_rehearsal_status": "830 seconds budget, not a measured five-person rehearsal",
+  "package_extracted_replay": "交付包复跑_ees_checksum_demo_7jpc3lbu: native XSim PASS",
+  "physical_page02_readback": "ees_checksum_hardware_bdfchnpw: 05021232, PASS=1"
+}

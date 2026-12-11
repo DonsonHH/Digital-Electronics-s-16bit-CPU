@@ -1,12 +1,11 @@
 # 项目文档
 
-| 入口 | 内容 |
+| 阅读顺序 | 材料 |
 | --- | --- |
-| [期末实验报告](final-report/README.md) | 中文定稿和五份英译、自审范围 |
-| [核心设计](../CPU核心设计/README.md) | ISA、流水时序、标准工具入口和受控设计试验 |
-| [r5 核心规格 PDF](16位流水线CPU核心设计文档_AC1候选版.pdf) | 与核心 Word 相同版次的阅读版本 |
-| [2026.1 验证记录](verification/README.md) | 五程序数据、时序分析与原始板端记录 |
-| [板级复建](../examples/ees331/README.md) | EES-331 示例的仿真、实现及板上操作 |
-| [阶段材料与历史归档](archive/README.md) | Pre1 至 Pre6，以及历史目录和快照清单 |
+| 期末报告 | [中文定稿](final-report/report-zh.docx) · [五人翻译与自审范围](final-report/README.md) |
+| 核心规格 | [r5 PDF](16位流水线CPU核心设计文档_AC1候选版.pdf) · [r5 Word](../CPU核心设计/16位流水线CPU核心设计文档_AC1候选版.docx) · [设计、源码及复核准备稿](../CPU核心设计/README.md) |
+| 实验演进 | [Pre1 至 Pre5](../lab/README.md) · [Pre6 上板汇报与波形](../Pre6_CPU集成与验证/README.md) |
+| 期末验证 | [五程序、62 例套件与三频点记录](verification/README.md) · [复建步骤](../examples/ees331/README.md) |
+| 版本追溯 | [历史材料、导入清单与路径对照](archive/README.md) |
 
-使用英语模板整理期末提交时，以期末报告中的标题层级和已经更新的图表引用为准。课程材料与参考手册保留其出处。
+正式核心文档保留 r5。11 月 9 日和 10 日的 r5.1、r5.2 为复核准备稿，具体改动与复建步骤见[版本说明](../CPU核心设计/文档准备_20261110/README.md)。

@@ -7,3 +7,6 @@ __pycache__/
 
 # Local working projects for the EES-331 example.
 /examples/ees331/work/
+
+# Generated viewer data, separate from the archived snapshot.
+/examples/datapath/build/

@@ -1,0 +1,771 @@
+DESKTOP_JOB_BOUND kill_on_close=1 revision=job1
+DESKTOP_WRAPPER_PID 27176
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Nov  4 20:18:10 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source tools/build.tcl
+# set root [file dirname [file dirname [file normalize [info script]]]]
+# set mode [lindex $argv 0]
+# if {[catch {
+#     if {[version -short] ne "2025.2"} {error "Vivado 2025.2 required"}
+#     create_project checksum_demo [file join $root project] -part xc7z020clg484-1
+#     set_property target_language Verilog [current_project]
+#     set_property simulator_language Mixed [current_project]
+#     set_param general.maxThreads 4
+#     set files {}
+#     foreach f [concat [glob [file join $root rtl *.v]] [glob [file join $root rtl *.sv]]] {
+#         if {[file tail $f] in {pre6_cpu_top.v pre6_ees331_top.sv}} {continue}
+#         lappend files $f
+#     }
+#     add_files -norecurse $files
+#     add_files -norecurse [glob [file join $root data *.mem]]
+#     create_ip -name vio -vendor xilinx.com -library ip -version 3.0 -module_name demo_vio
+#     set_property -dict [list CONFIG.C_NUM_PROBE_IN {4} CONFIG.C_PROBE_IN0_WIDTH {256} CONFIG.C_PROBE_IN1_WIDTH {160} CONFIG.C_PROBE_IN2_WIDTH {64} CONFIG.C_PROBE_IN3_WIDTH {32} CONFIG.C_NUM_PROBE_OUT {1} CONFIG.C_PROBE_OUT0_WIDTH {1} CONFIG.C_PROBE_OUT0_INIT_VAL {0x0} CONFIG.C_EN_PROBE_IN_ACTIVITY {0}] [get_ips demo_vio]
+#     generate_target all [get_ips demo_vio]
+#     add_files -fileset sim_1 -norecurse [glob [file join $root tb *.sv]]
+#     set_property top checksum_demo_top [get_filesets sources_1]
+#     set bench tb_checksum_demo
+#     if {$mode eq "negative"} {set bench tb_checker_negative}
+#     set_property top $bench [get_filesets sim_1]
+#     set_property xsim.simulate.runtime 0ns [get_filesets sim_1]
+#     update_compile_order -fileset sources_1
+#     update_compile_order -fileset sim_1
+#     launch_simulation -mode behavioral
+#     log_wave -r /*
+#     run all
+#     close_sim
+#     puts "DEMO_BEHAVIORAL_COMPLETE top=$bench"
+#     if {$mode eq "full"} {
+#         add_files -fileset constrs_1 -norecurse [file join $root constraints ees331_demo.xdc]
+#         add_files -fileset constrs_1 -norecurse [file join $root constraints human_io.xdc]
+#         set_property USED_IN_SYNTHESIS false [get_files *human_io.xdc]
+#         set_property AUTO_INCREMENTAL_CHECKPOINT 0 [get_runs synth_1]
+#         launch_runs synth_1 -jobs 4
+#         wait_on_run synth_1
+#         if {[get_property PROGRESS [get_runs synth_1]] ne "100%"} {error "Synthesis failed"}
+#         launch_runs impl_1 -to_step route_design -jobs 4
+#         wait_on_run impl_1
+#         if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {error "Routing failed"}
+#         open_run impl_1
+#         file mkdir [file join $root reports]
+#         report_timing_summary -delay_type min_max -report_unconstrained -file [file join $root reports timing.rpt]
+#         report_timing -delay_type max -max_paths 10 -file [file join $root reports critical_paths.rpt]
+#         report_utilization -hierarchical -file [file join $root reports utilization.rpt]
+#         report_drc -file [file join $root reports drc.rpt]
+#         report_route_status -file [file join $root reports route.rpt]
+#         report_power -file [file join $root reports power.rpt]
+#         set setup [get_property SLACK [get_timing_paths -delay_type max -max_paths 1]]
+#         set hold [get_property SLACK [get_timing_paths -delay_type min -max_paths 1]]
+#         set violations [get_drc_violations -quiet -filter {SEVERITY == Error}]
+#         if {$setup<0 || $hold<0 || [llength $violations]} {error "Gate failed setup=$setup hold=$hold DRCerrors=[llength $violations]"}
+#         write_debug_probes -force [file join $root reports checksum_demo.ltx]
+#         write_bitstream -force [file join $root reports checksum_demo.bit]
+#         puts "DEMO_ROUTED_PASS setup=$setup hold=$hold"
+#     }
+#     close_project
+#     puts "DEMO_FLOW_COMPLETE mode=$mode"
+# } message options]} {
+#     puts "DEMO_FLOW_FAILED=$message"
+#     puts [dict get $options -errorinfo]
+#     exit 1
+# }
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:07 . Memory (MB): peak = 535.875 ; gain = 221.164
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2025.2/Vivado/data/ip'.
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'demo_vio'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'demo_vio'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'demo_vio'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'demo_vio'...
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Wed Nov  4 20:18:26 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_checksum_demo'
+INFO: [Vivado 12-5698] Checking validity of IPs in the design for the 'XSim' simulator...
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim'
+INFO: [Vivado 12-13660] Precompiled IP simulation library mode is enabled (default). The design IP libraries will be referenced from the compiled library path. Please note that if the precompiled version of the library is not found from the path or the IP is in locked state, then the library source files for these IPs will be compiled locally as part of the compile order.
+INFO: [Vivado 12-4795] Using compiled simulation libraries for IPs
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/AMDDesignTools/2025.2/Vivado/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File 'C:/AMDDesignTools/2025.2/Vivado/data/xsim/xsim.ini' copied to run dir:'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_checksum_demo' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim/dut_dm.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim/dut_im.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim/expected_store.mem'
+INFO: [SIM-utils-43] Exported 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim/expected_wb.mem'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj tb_checksum_demo_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/addsub16_cla.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module addsub16_cla
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/alu16.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module alu16
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/branch_target16.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module branch_target16
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/flags_reg.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module flags_reg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/imm_ext16.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module imm_ext16
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/isa_decode.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module isa_decode
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/operand_forward.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module operand_forward
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/pc16.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pc16
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/regfile4x16.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module regfile4x16
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/sync_memories.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module instruction_memory
+INFO: [VRFC 10-311] analyzing module data_memory
+INFO: [VRFC 10-311] analyzing module pre4_system
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_checker.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module checksum_checker
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_demo.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module checksum_demo
+INFO: [VRFC 10-311] analyzing module checksum_demo_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_display.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module checksum_display
+INFO: [VRFC 10-311] analyzing module ees331_sevenseg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/cpu_system.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cpu_system
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/datapath_core.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module datapath_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/ees331_application.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ees331_application
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/tb/tb_checksum_demo.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_checksum_demo
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 4 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot tb_checksum_demo_behav xil_defaultlib.tb_checksum_demo xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 4 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot tb_checksum_demo_behav xil_defaultlib.tb_checksum_demo xil_defaultlib.glbl -log elaborate.log 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.pc16
+Compiling module xil_defaultlib.isa_decode
+Compiling module xil_defaultlib.imm_ext16
+Compiling module xil_defaultlib.regfile4x16
+Compiling module xil_defaultlib.flags_reg
+Compiling module xil_defaultlib.operand_forward
+Compiling module xil_defaultlib.addsub16_cla
+Compiling module xil_defaultlib.alu16
+Compiling module xil_defaultlib.branch_target16
+Compiling module xil_defaultlib.datapath_core
+Compiling module xil_defaultlib.instruction_memory(INIT_FILE="du...
+Compiling module xil_defaultlib.data_memory(INIT_FILE="dut_dm.me...
+Compiling module xil_defaultlib.cpu_system(IM_INIT_FILE="dut_im....
+Compiling module xil_defaultlib.ees331_application(IM_INIT_FILE=...
+Compiling module xil_defaultlib.checksum_checker
+Compiling module xil_defaultlib.checksum_display(DEBOUNCE_BITS=2...
+Compiling module xil_defaultlib.ees331_sevenseg(SLOT_CYCLES=10)
+Compiling module xil_defaultlib.checksum_demo(RELEASE_BITS=3,DEB...
+Compiling module xil_defaultlib.tb_checksum_demo
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_checksum_demo_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '4' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_checksum_demo_behav -key {Behavioral:sim_1:Functional:tb_checksum_demo} -tclbatch {tb_checksum_demo.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_checksum_demo.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 0ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_checksum_demo_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 0ns
+launch_simulation: Time (s): cpu = 00:00:01 ; elapsed = 00:00:10 . Memory (MB): peak = 589.992 ; gain = 20.105
+DEMO_SIM_PASS cycles=55 completed=35 stalls=16 redirects=0 stores=8 pages=16 restarts=3
+$finish called at time : 15810 ns : File "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/tb/tb_checksum_demo.sv" Line 55
+INFO: [Simtcl 6-16] Simulation closed
+DEMO_BEHAVIORAL_COMPLETE top=tb_checksum_demo
+[Wed Nov  4 20:18:38 2026] Launched demo_vio_synth_1...
+Run output will be captured here: C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.runs/demo_vio_synth_1/runme.log
+[Wed Nov  4 20:18:38 2026] Launched synth_1...
+Run output will be captured here: C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.runs/synth_1/runme.log
+[Wed Nov  4 20:18:38 2026] Waiting for synth_1 to finish...
+
+
+*** Running vivado
+    with args -log checksum_demo_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source checksum_demo_top.tcl
+
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Nov  4 20:19:28 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source checksum_demo_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:05 . Memory (MB): peak = 544.504 ; gain = 227.105
+Command: synth_design -top checksum_demo_top -part xc7z020clg484-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 4484
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1327.582 ; gain = 539.434
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'checksum_demo_top' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_demo.sv:36]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [C:/AMDDesignTools/2025.2/Vivado/scripts/rt/data/unisim_comp.v:2678]
+INFO: [Synth 8-6157] synthesizing module 'checksum_demo' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_demo.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'ees331_application' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/ees331_application.sv:3]
+	Parameter IM_INIT_FILE bound to: dut_im.mem - type: string 
+	Parameter DM_INIT_FILE bound to: dut_dm.mem - type: string 
+	Parameter RELEASE_BITS bound to: 21 - type: integer 
+	Parameter BUILD_ID bound to: 64'b0100001101001000010010110100010001010011010100000000000000000001 
+INFO: [Synth 8-6157] synthesizing module 'cpu_system' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/cpu_system.sv:4]
+	Parameter IM_INIT_FILE bound to: dut_im.mem - type: string 
+	Parameter DM_INIT_FILE bound to: dut_dm.mem - type: string 
+INFO: [Synth 8-6157] synthesizing module 'datapath_core' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/datapath_core.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'pc16' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/pc16.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'pc16' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/pc16.v:3]
+INFO: [Synth 8-6157] synthesizing module 'isa_decode' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/isa_decode.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'isa_decode' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/isa_decode.v:4]
+INFO: [Synth 8-6157] synthesizing module 'imm_ext16' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/imm_ext16.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'imm_ext16' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/imm_ext16.v:4]
+INFO: [Synth 8-6157] synthesizing module 'regfile4x16' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/regfile4x16.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'regfile4x16' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/regfile4x16.v:3]
+INFO: [Synth 8-6157] synthesizing module 'flags_reg' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/flags_reg.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'flags_reg' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/flags_reg.v:4]
+INFO: [Synth 8-6157] synthesizing module 'operand_forward' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/operand_forward.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'operand_forward' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/operand_forward.v:6]
+INFO: [Synth 8-6157] synthesizing module 'alu16' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/alu16.v:4]
+INFO: [Synth 8-6157] synthesizing module 'addsub16_cla' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/addsub16_cla.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'addsub16_cla' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/addsub16_cla.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'alu16' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/alu16.v:4]
+INFO: [Synth 8-6157] synthesizing module 'branch_target16' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/branch_target16.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'branch_target16' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/branch_target16.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'datapath_core' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/datapath_core.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'instruction_memory' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/sync_memories.v:5]
+	Parameter INIT_FILE bound to: dut_im.mem - type: string 
+INFO: [Synth 8-3876] $readmem data file 'dut_im.mem' is read successfully [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/sync_memories.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'instruction_memory' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/sync_memories.v:5]
+INFO: [Synth 8-6157] synthesizing module 'data_memory' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/sync_memories.v:12]
+	Parameter INIT_FILE bound to: dut_dm.mem - type: string 
+INFO: [Synth 8-3876] $readmem data file 'dut_dm.mem' is read successfully [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/sync_memories.v:15]
+INFO: [Synth 8-6155] done synthesizing module 'data_memory' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/sync_memories.v:12]
+INFO: [Synth 8-6155] done synthesizing module 'cpu_system' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/cpu_system.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'ees331_application' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/ees331_application.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'checksum_checker' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_checker.sv:4]
+INFO: [Synth 8-3876] $readmem data file 'expected_wb.mem' is read successfully [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_checker.sv:17]
+INFO: [Synth 8-3876] $readmem data file 'expected_store.mem' is read successfully [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_checker.sv:18]
+INFO: [Synth 8-6155] done synthesizing module 'checksum_checker' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_checker.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'checksum_display' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_display.sv:3]
+	Parameter DEBOUNCE_BITS bound to: 18 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'checksum_display' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_display.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'ees331_sevenseg' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_display.sv:68]
+	Parameter SLOT_CYCLES bound to: 100000 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'ees331_sevenseg' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_display.sv:68]
+INFO: [Synth 8-6155] done synthesizing module 'checksum_demo' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_demo.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'demo_vio' [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.runs/synth_1/.Xil/Vivado-26184-LAPTOP-BSM79J69/realtime/demo_vio_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'demo_vio' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.runs/synth_1/.Xil/Vivado-26184-LAPTOP-BSM79J69/realtime/demo_vio_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'checksum_demo_top' (0#1) [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_demo.sv:36]
+WARNING: [Synth 8-3936] Found unconnected internal register 'adjusted_reg' and it is trimmed from '16' to '15' bits. [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_display.sv:51]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'debug_i'. This will prevent further optimization [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_demo.sv:45]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'demo_i'. This will prevent further optimization [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/rtl/checksum_demo.sv:41]
+WARNING: [Synth 8-7129] Port state_probe[255] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[254] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[253] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[252] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[251] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[250] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[249] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[248] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[247] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[246] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[245] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[244] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[243] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[242] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[241] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[240] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[239] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[238] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[237] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[236] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[235] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[234] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[233] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[232] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[231] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[230] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[229] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[228] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[227] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[226] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[225] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[224] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[223] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[222] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[221] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[220] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[219] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[218] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[217] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[216] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[215] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[214] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[213] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[212] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[211] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[210] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[209] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[208] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[191] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[190] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[189] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[188] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[187] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[186] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[185] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[184] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[183] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[182] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[181] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[180] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[179] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[178] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[177] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[176] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[175] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[174] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[173] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[172] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[171] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[170] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[169] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[168] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[167] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[166] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[165] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[164] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[163] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[162] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[161] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[160] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[159] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[158] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[157] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[156] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[155] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[154] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[153] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[152] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[151] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[150] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[149] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[148] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[147] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[146] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[145] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[144] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[143] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[142] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[141] in module checksum_display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port state_probe[140] in module checksum_display is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1459.484 ; gain = 671.336
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1459.484 ; gain = 671.336
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1459.484 ; gain = 671.336
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.066 . Memory (MB): peak = 1459.484 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.gen/sources_1/ip/demo_vio/demo_vio/demo_vio_in_context.xdc] for cell 'debug_i'
+Finished Parsing XDC File [c:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.gen/sources_1/ip/demo_vio/demo_vio/demo_vio_in_context.xdc] for cell 'debug_i'
+Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc]
+CRITICAL WARNING: [Designutils 20-1307] Command 'foreach' is not supported in the xdc constraint file. [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc:6]
+Finished Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/checksum_demo_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/checksum_demo_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1536.516 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 1536.516 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1536.516 ; gain = 748.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg484-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1536.516 ; gain = 748.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1536.516 ; gain = 748.367
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'mode_reg' in module 'datapath_core'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                     RUN |                              100 |                              000
+             DRAIN_FAULT |                              010 |                              010
+                 FAULTED |                              000 |                              100
+              DRAIN_HALT |                              011 |                              001
+                  HALTED |                              001 |                              011
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'mode_reg' using encoding 'sequential' in module 'datapath_core'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1536.516 ; gain = 748.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   17 Bit       Adders := 1     
+	   2 Input   17 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 1     
+	   3 Input   16 Bit       Adders := 1     
+	   2 Input    8 Bit       Adders := 2     
+	   2 Input    6 Bit       Adders := 2     
+	   2 Input    5 Bit       Adders := 2     
+	   2 Input    4 Bit       Adders := 5     
+	   2 Input    3 Bit       Adders := 1     
++---XORs : 
+	   2 Input     16 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 2     
++---Registers : 
+	               32 Bit    Registers := 2     
+	               17 Bit    Registers := 1     
+	               16 Bit    Registers := 28    
+	               12 Bit    Registers := 1     
+	                8 Bit    Registers := 7     
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 2     
+	                4 Bit    Registers := 4     
+	                3 Bit    Registers := 7     
+	                2 Bit    Registers := 6     
+	                1 Bit    Registers := 52    
++---RAMs : 
+	               4K Bit	(256 X 16 bit)          RAMs := 1     
++---ROMs : 
+	                    ROMs := 1     
++---Muxes : 
+	  36 Input   72 Bit        Muxes := 1     
+	   9 Input   40 Bit        Muxes := 1     
+	   3 Input   32 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 21    
+	   4 Input   16 Bit        Muxes := 2     
+	   3 Input   16 Bit        Muxes := 3     
+	   2 Input   15 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 2     
+	   3 Input    5 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 3     
+	   8 Input    4 Bit        Muxes := 1     
+	  15 Input    3 Bit        Muxes := 1     
+	   5 Input    3 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 12    
+	   3 Input    3 Bit        Muxes := 1     
+	  15 Input    2 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 5     
+	   3 Input    2 Bit        Muxes := 3     
+	   2 Input    1 Bit        Muxes := 44    
+	  15 Input    1 Bit        Muxes := 12    
+	   5 Input    1 Bit        Muxes := 4     
+	  16 Input    1 Bit        Muxes := 1     
+	   3 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 1544.285 ; gain = 756.137
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++------------+-----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object                        | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+-----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|demo_i      | application_i/system_i/dm/mem_reg | 256 x 16(NO_CHANGE)    | W | R |                        |   |   | Port A           | 1      | 0      | 
++------------+-----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1664.598 ; gain = 876.449
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 1747.008 ; gain = 958.859
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++------------+-----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object                        | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+-----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|demo_i      | application_i/system_i/dm/mem_reg | 256 x 16(NO_CHANGE)    | W | R |                        |   |   | Port A           | 1      | 0      | 
++------------+-----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance demo_i/application_i/system_i/im/dout_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance demo_i/application_i/system_i/dm/mem_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:33 ; elapsed = 00:00:34 . Memory (MB): peak = 1765.062 ; gain = 976.914
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:38 ; elapsed = 00:00:39 . Memory (MB): peak = 1947.781 ; gain = 1159.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:38 ; elapsed = 00:00:39 . Memory (MB): peak = 1947.781 ; gain = 1159.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 1947.781 ; gain = 1159.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 1947.781 ; gain = 1159.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 1950.781 ; gain = 1162.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 1950.781 ; gain = 1162.633
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------+----------+
+|      |BlackBox name |Instances |
++------+--------------+----------+
+|1     |demo_vio      |         1|
++------+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |demo_vio |     1|
+|2     |BUFG     |     1|
+|3     |CARRY4   |   105|
+|4     |LUT1     |   181|
+|5     |LUT2     |    48|
+|6     |LUT3     |   161|
+|7     |LUT4     |   164|
+|8     |LUT5     |   178|
+|9     |LUT6     |   253|
+|10    |MUXF7    |    16|
+|11    |MUXF8    |     8|
+|12    |RAMB18E1 |     2|
+|14    |FDRE     |   791|
+|15    |FDSE     |    17|
+|16    |IBUF     |    10|
+|17    |OBUF     |    32|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 1950.781 ; gain = 1162.633
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 289 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:28 ; elapsed = 00:00:37 . Memory (MB): peak = 1950.781 ; gain = 1085.602
+Synthesis Optimization Complete : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 1950.781 ; gain = 1162.633
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.035 . Memory (MB): peak = 1950.781 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 131 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1963.656 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 483030d9
+INFO: [Common 17-83] Releasing license: Synthesis
+68 Infos, 101 Warnings, 1 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:44 ; elapsed = 00:00:47 . Memory (MB): peak = 1963.656 ; gain = 1406.410
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1963.656 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.runs/synth_1/checksum_demo_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file checksum_demo_top_utilization_synth.rpt -pb checksum_demo_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Nov  4 20:20:25 2026...
+[Wed Nov  4 20:20:28 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:00:01 ; elapsed = 00:01:51 . Memory (MB): peak = 589.992 ; gain = 0.000
+[Wed Nov  4 20:20:29 2026] Launched impl_1...
+Run output will be captured here: C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.runs/impl_1/runme.log
+[Wed Nov  4 20:20:29 2026] Waiting for impl_1 to finish...
+
+
+*** Running vivado
+    with args -log checksum_demo_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source checksum_demo_top.tcl -notrace
+
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Nov  4 20:20:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source checksum_demo_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:05 . Memory (MB): peak = 540.004 ; gain = 227.043
+Command: link_design -top checksum_demo_top -part xc7z020clg484-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.gen/sources_1/ip/demo_vio/demo_vio.dcp' for cell 'debug_i'
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.039 . Memory (MB): peak = 826.266 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 195 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Chipscope 16-324] Core: debug_i UUID: 8ce4e92b-463d-5b7c-9cca-a8a5062132df 
+Parsing XDC File [c:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.gen/sources_1/ip/demo_vio/demo_vio.xdc] for cell 'debug_i'
+Finished Parsing XDC File [c:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.gen/sources_1/ip/demo_vio/demo_vio.xdc] for cell 'debug_i'
+Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc]
+CRITICAL WARNING: [Designutils 20-1307] Command 'foreach' is not supported in the xdc constraint file. [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc:6]
+Finished Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc]
+Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/human_io.xdc]
+CRITICAL WARNING: [Designutils 20-1307] Command 'if' is not supported in the xdc constraint file. [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/human_io.xdc:4]
+CRITICAL WARNING: [Designutils 20-1307] Command 'if' is not supported in the xdc constraint file. [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/human_io.xdc:7]
+Finished Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/human_io.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 965.945 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+10 Infos, 0 Warnings, 3 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 965.945 ; gain = 408.641
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.652 . Memory (MB): peak = 1008.723 ; gain = 42.777
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 1aab58a31
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1548.445 ; gain = 539.723
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+
+Phase 1.1.1 Generate And Synthesize Debug Cores
+INFO: [Chipscope 16-329] Generating Script for core instance : dbg_hub 
+INFO: [IP_Flow 19-3806] Processing IP xilinx.com:ip:xsdbm:3.0 for cell dbg_hub_CV.

@@ -1,0 +1,72 @@
+
+*** Running vivado
+    with args -log checksum_demo_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source checksum_demo_top.tcl -notrace
+
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Nov  4 20:20:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source checksum_demo_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:10 ; elapsed = 00:00:05 . Memory (MB): peak = 540.004 ; gain = 227.043
+Command: link_design -top checksum_demo_top -part xc7z020clg484-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.gen/sources_1/ip/demo_vio/demo_vio.dcp' for cell 'debug_i'
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.039 . Memory (MB): peak = 826.266 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 195 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Chipscope 16-324] Core: debug_i UUID: 8ce4e92b-463d-5b7c-9cca-a8a5062132df 
+Parsing XDC File [c:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.gen/sources_1/ip/demo_vio/demo_vio.xdc] for cell 'debug_i'
+Finished Parsing XDC File [c:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/project/checksum_demo.gen/sources_1/ip/demo_vio/demo_vio.xdc] for cell 'debug_i'
+Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc]
+CRITICAL WARNING: [Designutils 20-1307] Command 'foreach' is not supported in the xdc constraint file. [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc:6]
+Finished Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/ees331_demo.xdc]
+Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/human_io.xdc]
+CRITICAL WARNING: [Designutils 20-1307] Command 'if' is not supported in the xdc constraint file. [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/human_io.xdc:4]
+CRITICAL WARNING: [Designutils 20-1307] Command 'if' is not supported in the xdc constraint file. [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/human_io.xdc:7]
+Finished Parsing XDC File [C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_w_uxsr7j/constraints/human_io.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 965.945 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+10 Infos, 0 Warnings, 3 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 965.945 ; gain = 408.641
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 4 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.652 . Memory (MB): peak = 1008.723 ; gain = 42.777
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 1aab58a31
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1548.445 ; gain = 539.723
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+
+Phase 1.1.1 Generate And Synthesize Debug Cores
+INFO: [Chipscope 16-329] Generating Script for core instance : dbg_hub 
+INFO: [IP_Flow 19-3806] Processing IP xilinx.com:ip:xsdbm:3.0 for cell dbg_hub_CV.

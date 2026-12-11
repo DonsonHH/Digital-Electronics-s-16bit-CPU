@@ -1,0 +1,770 @@
+{
+  "CPU": "v1.6 AC1",
+  "ISA": "v1.5",
+  "part": "xc7z020clg484-1",
+  "tool": "Vivado 2025.2",
+  "core_and_memory_RTL_changed": false,
+  "pipeline_timing_changed": false,
+  "records": {
+    "simulation": {
+      "record": "板上可视化验证\\验证记录\\ees_checksum_demo_d_r9pni6\\result.json",
+      "sha256": "68a6b47139df4afcf5a602f0fe0b98ed757692814c2c16a7bfafc9e02ae763eb",
+      "status": "PASS"
+    },
+    "negative": {
+      "record": "板上可视化验证\\验证记录\\ees_checksum_demo__9k9xxn1\\result.json",
+      "sha256": "f92f277a8f650ec8e06bddb80e1d092b5913e39c49937b4f44a83f7184192bf2",
+      "status": "PASS"
+    },
+    "display": {
+      "record": "板上可视化验证\\验证记录\\ees_checksum_demo_dp_h6azn\\result.json",
+      "sha256": "a326c2fda2894740427196fb5325bbe39ad0f94ca2f32522a5925f3dbdb2060e",
+      "status": "PASS"
+    },
+    "implementation": {
+      "record": "板上可视化验证\\验证记录\\ees_checksum_demo_yil13ou_\\result.json",
+      "sha256": "c9b584b3cb9379f6d0761669b697502d134ac990eb864ca5e63f4e5f5fbdb1f5",
+      "status": "PASS"
+    },
+    "hardware": {
+      "record": "板上可视化验证\\验证记录\\ees_checksum_hardware_jzqvyr0l\\result.json",
+      "sha256": "da0496d78e40f3476ba3466eacb5e953c4259f787e4ecec78dce7c21d626c930",
+      "status": "AUTO_START_AND_VIO_RESTART_BOARD_PASS"
+    },
+    "button": {
+      "record": "板上可视化验证\\验证记录\\ees_checksum_hardware_9bk_5ga8\\result.json",
+      "sha256": "d0d2a6b0f3dc8791767f4fe8491570ffedff5490c5ee15731f6cc2dfd0db447b",
+      "status": "PHYSICAL_S1_PASS"
+    }
+  },
+  "programs": [
+    {
+      "program": "all_ops",
+      "C": 25,
+      "N": 16,
+      "S": 1,
+      "R": 2,
+      "stores": 1,
+      "CPI": 1.5625,
+      "IPC": 0.64,
+      "time_ns_at_100MHz": 250,
+      "data_stall_pct": 4.0,
+      "redirect_overhead_pct": 16.0,
+      "fixed_overhead_pct": 16.0,
+      "record": "Vivado\\验证记录\\pre6_r3_xay21quf\\result.json",
+      "record_sha256": "68855892aee0190606642298ca35bf53db0df4c4ec96411d9c9c2360f804cd82"
+    },
+    {
+      "program": "baseline",
+      "C": 17,
+      "N": 10,
+      "S": 1,
+      "R": 1,
+      "stores": 1,
+      "CPI": 1.7,
+      "IPC": 0.5882352941176471,
+      "time_ns_at_100MHz": 170,
+      "data_stall_pct": 5.882352941176471,
+      "redirect_overhead_pct": 11.764705882352942,
+      "fixed_overhead_pct": 23.529411764705884,
+      "record": "Vivado\\验证记录\\pre6_r3_y3cgysjt\\result.json",
+      "record_sha256": "d56cbd876f1d37da6a45f0974cb7d831653329278e0b26ff7af93f9c2cf779ee"
+    },
+    {
+      "program": "loop",
+      "C": 30,
+      "N": 18,
+      "S": 0,
+      "R": 4,
+      "stores": 0,
+      "CPI": 1.6666666666666667,
+      "IPC": 0.6,
+      "time_ns_at_100MHz": 300,
+      "data_stall_pct": 0.0,
+      "redirect_overhead_pct": 26.666666666666668,
+      "fixed_overhead_pct": 13.333333333333334,
+      "record": "Vivado\\验证记录\\pre6_r3__vtorq3q\\result.json",
+      "record_sha256": "2c0948884594e0b2236ee718917760a82871d0f085a4fb7234b5d7d3723d17b2"
+    },
+    {
+      "program": "memory_copy",
+      "C": 15,
+      "N": 7,
+      "S": 2,
+      "R": 1,
+      "stores": 1,
+      "CPI": 2.142857142857143,
+      "IPC": 0.4666666666666667,
+      "time_ns_at_100MHz": 150,
+      "data_stall_pct": 13.333333333333334,
+      "redirect_overhead_pct": 13.333333333333334,
+      "fixed_overhead_pct": 26.666666666666668,
+      "record": "Vivado\\验证记录\\pre6_r3_yzf_v8dj\\result.json",
+      "record_sha256": "e4667a9b71e6d32390d2d01b07ffcde9dd56ba5e3a1e35722fc255624233362f"
+    },
+    {
+      "program": "copy_checksum",
+      "C": 55,
+      "N": 35,
+      "S": 16,
+      "R": 0,
+      "stores": 8,
+      "CPI": 1.5714285714285714,
+      "IPC": 0.6363636363636364,
+      "time_ns_at_100MHz": 550,
+      "data_stall_pct": 29.09090909090909,
+      "redirect_overhead_pct": 0.0,
+      "fixed_overhead_pct": 7.2727272727272725,
+      "record": "Vivado\\验证记录\\pre6_r3_ygew7j4m\\result.json",
+      "record_sha256": "64e1beaf0e769bd8e695a2a0727c18a825ccf5682a36e540203767790bfdfefd"
+    }
+  ],
+  "area": [
+    {
+      "module": "(top)",
+      "LUT": 1578,
+      "FF": 3341,
+      "BRAM18": 2,
+      "DSP": 0
+    },
+    {
+      "module": "checksum_demo",
+      "LUT": 714,
+      "FF": 803,
+      "BRAM18": 2,
+      "DSP": 0
+    },
+    {
+      "module": "ees331_application",
+      "LUT": 548,
+      "FF": 579,
+      "BRAM18": 2,
+      "DSP": 0
+    },
+    {
+      "module": "cpu_system",
+      "LUT": 460,
+      "FF": 368,
+      "BRAM18": 2,
+      "DSP": 0
+    },
+    {
+      "module": "datapath_core",
+      "LUT": 345,
+      "FF": 268,
+      "BRAM18": 0,
+      "DSP": 0
+    },
+    {
+      "module": "checksum_checker",
+      "LUT": 77,
+      "FF": 47,
+      "BRAM18": 0,
+      "DSP": 0
+    },
+    {
+      "module": "checksum_display",
+      "LUT": 52,
+      "FF": 114,
+      "BRAM18": 0,
+      "DSP": 0
+    },
+    {
+      "module": "ees331_sevenseg",
+      "LUT": 37,
+      "FF": 63,
+      "BRAM18": 0,
+      "DSP": 0
+    },
+    {
+      "module": "demo_vio",
+      "LUT": 257,
+      "FF": 1797,
+      "BRAM18": 0,
+      "DSP": 0
+    }
+  ],
+  "setup_ns": 1.339,
+  "hold_ns": 0.082,
+  "bit_sha256": "fee2eb71cfbb5824d43058d51191fb804e2da37229a7afc8f6aacc510c918b55",
+  "reference": {
+    "program": "copy_checksum",
+    "CPU": "v1.6 AC1",
+    "ISA": "v1.5",
+    "expected": {
+      "C": 55,
+      "N": 35,
+      "S": 16,
+      "R": 0,
+      "stores": 8,
+      "rf": [
+        0,
+        4658,
+        0,
+        32
+      ],
+      "flags": 0,
+      "stop_pc": 34
+    },
+    "wb": [
+      {
+        "pc": 0,
+        "cycle": 5,
+        "packet": "0000020008300000",
+        "value": 32,
+        "rf_we": 1
+      },
+      {
+        "pc": 1,
+        "cycle": 6,
+        "packet": "0000020000100001",
+        "value": 0,
+        "rf_we": 1
+      },
+      {
+        "pc": 2,
+        "cycle": 7,
+        "packet": "0000023fffc00002",
+        "value": 65535,
+        "rf_we": 1
+      },
+      {
+        "pc": 3,
+        "cycle": 9,
+        "packet": "0000203fffc00003",
+        "value": 65535,
+        "rf_we": 0
+      },
+      {
+        "pc": 4,
+        "cycle": 10,
+        "packet": "0000020000400004",
+        "value": 1,
+        "rf_we": 1
+      },
+      {
+        "pc": 5,
+        "cycle": 12,
+        "packet": "0000200000400005",
+        "value": 1,
+        "rf_we": 0
+      },
+      {
+        "pc": 6,
+        "cycle": 13,
+        "packet": "0000022000000006",
+        "value": 32768,
+        "rf_we": 1
+      },
+      {
+        "pc": 7,
+        "cycle": 15,
+        "packet": "0000202000000007",
+        "value": 32768,
+        "rf_we": 0
+      },
+      {
+        "pc": 8,
+        "cycle": 16,
+        "packet": "0000021fffc00008",
+        "value": 32767,
+        "rf_we": 1
+      },
+      {
+        "pc": 9,
+        "cycle": 18,
+        "packet": "0000201fffc00009",
+        "value": 32767,
+        "rf_we": 0
+      },
+      {
+        "pc": 10,
+        "cycle": 19,
+        "packet": "000002048d00000a",
+        "value": 4660,
+        "rf_we": 1
+      },
+      {
+        "pc": 11,
+        "cycle": 21,
+        "packet": "000020048d00000b",
+        "value": 4660,
+        "rf_we": 0
+      },
+      {
+        "pc": 12,
+        "cycle": 22,
+        "packet": "000002296940000c",
+        "value": 42405,
+        "rf_we": 1
+      },
+      {
+        "pc": 13,
+        "cycle": 24,
+        "packet": "000020296940000d",
+        "value": 42405,
+        "rf_we": 0
+      },
+      {
+        "pc": 14,
+        "cycle": 25,
+        "packet": "000002169680000e",
+        "value": 23130,
+        "rf_we": 1
+      },
+      {
+        "pc": 15,
+        "cycle": 27,
+        "packet": "000020169680000f",
+        "value": 23130,
+        "rf_we": 0
+      },
+      {
+        "pc": 16,
+        "cycle": 28,
+        "packet": "0000020000000010",
+        "value": 0,
+        "rf_we": 1
+      },
+      {
+        "pc": 17,
+        "cycle": 30,
+        "packet": "0000200000000011",
+        "value": 0,
+        "rf_we": 0
+      },
+      {
+        "pc": 18,
+        "cycle": 31,
+        "packet": "0000023fffc00012",
+        "value": 65535,
+        "rf_we": 1
+      },
+      {
+        "pc": 19,
+        "cycle": 33,
+        "packet": "00000a3fffd00013",
+        "value": 65535,
+        "rf_we": 1
+      },
+      {
+        "pc": 20,
+        "cycle": 34,
+        "packet": "0000020000400014",
+        "value": 1,
+        "rf_we": 1
+      },
+      {
+        "pc": 21,
+        "cycle": 36,
+        "packet": "00000a8000100015",
+        "value": 0,
+        "rf_we": 1
+      },
+      {
+        "pc": 22,
+        "cycle": 37,
+        "packet": "000002a000000016",
+        "value": 32768,
+        "rf_we": 1
+      },
+      {
+        "pc": 23,
+        "cycle": 39,
+        "packet": "00000a2000100017",
+        "value": 32768,
+        "rf_we": 1
+      },
+      {
+        "pc": 24,
+        "cycle": 40,
+        "packet": "0000021fffc00018",
+        "value": 32767,
+        "rf_we": 1
+      },
+      {
+        "pc": 25,
+        "cycle": 42,
+        "packet": "00000a3fffd00019",
+        "value": 65535,
+        "rf_we": 1
+      },
+      {
+        "pc": 26,
+        "cycle": 43,
+        "packet": "000002048d00001a",
+        "value": 4660,
+        "rf_we": 1
+      },
+      {
+        "pc": 27,
+        "cycle": 45,
+        "packet": "00000a848cd0001b",
+        "value": 4659,
+        "rf_we": 1
+      },
+      {
+        "pc": 28,
+        "cycle": 46,
+        "packet": "000002a96940001c",
+        "value": 42405,
+        "rf_we": 1
+      },
+      {
+        "pc": 29,
+        "cycle": 48,
+        "packet": "00000a2df610001d",
+        "value": 47064,
+        "rf_we": 1
+      },
+      {
+        "pc": 30,
+        "cycle": 49,
+        "packet": "000002169680001e",
+        "value": 23130,
+        "rf_we": 1
+      },
+      {
+        "pc": 31,
+        "cycle": 51,
+        "packet": "00000a848c90001f",
+        "value": 4658,
+        "rf_we": 1
+      },
+      {
+        "pc": 32,
+        "cycle": 52,
+        "packet": "0000028000000020",
+        "value": 0,
+        "rf_we": 1
+      },
+      {
+        "pc": 33,
+        "cycle": 54,
+        "packet": "00000a048c900021",
+        "value": 4658,
+        "rf_we": 1
+      },
+      {
+        "pc": 34,
+        "cycle": 55,
+        "packet": "0000100000000022",
+        "value": 0,
+        "rf_we": 0
+      }
+    ],
+    "stores": [
+      {
+        "pc": 3,
+        "cycle": 8,
+        "address": 64,
+        "data": 65535
+      },
+      {
+        "pc": 5,
+        "cycle": 11,
+        "address": 65,
+        "data": 1
+      },
+      {
+        "pc": 7,
+        "cycle": 14,
+        "address": 66,
+        "data": 32768
+      },
+      {
+        "pc": 9,
+        "cycle": 17,
+        "address": 67,
+        "data": 32767
+      },
+      {
+        "pc": 11,
+        "cycle": 20,
+        "address": 68,
+        "data": 4660
+      },
+      {
+        "pc": 13,
+        "cycle": 23,
+        "address": 69,
+        "data": 42405
+      },
+      {
+        "pc": 15,
+        "cycle": 26,
+        "address": 70,
+        "data": 23130
+      },
+      {
+        "pc": 17,
+        "cycle": 29,
+        "address": 71,
+        "data": 0
+      }
+    ],
+    "loads": [
+      {
+        "pc": 2,
+        "address": 32,
+        "data": 65535
+      },
+      {
+        "pc": 4,
+        "address": 33,
+        "data": 1
+      },
+      {
+        "pc": 6,
+        "address": 34,
+        "data": 32768
+      },
+      {
+        "pc": 8,
+        "address": 35,
+        "data": 32767
+      },
+      {
+        "pc": 10,
+        "address": 36,
+        "data": 4660
+      },
+      {
+        "pc": 12,
+        "address": 37,
+        "data": 42405
+      },
+      {
+        "pc": 14,
+        "address": 38,
+        "data": 23130
+      },
+      {
+        "pc": 16,
+        "address": 39,
+        "data": 0
+      },
+      {
+        "pc": 18,
+        "address": 64,
+        "data": 65535
+      },
+      {
+        "pc": 20,
+        "address": 65,
+        "data": 1
+      },
+      {
+        "pc": 22,
+        "address": 66,
+        "data": 32768
+      },
+      {
+        "pc": 24,
+        "address": 67,
+        "data": 32767
+      },
+      {
+        "pc": 26,
+        "address": 68,
+        "data": 4660
+      },
+      {
+        "pc": 28,
+        "address": 69,
+        "data": 42405
+      },
+      {
+        "pc": 30,
+        "address": 70,
+        "data": 23130
+      },
+      {
+        "pc": 32,
+        "address": 71,
+        "data": 0
+      }
+    ],
+    "stall_cycles": [
+      5,
+      8,
+      11,
+      14,
+      17,
+      20,
+      23,
+      26,
+      29,
+      32,
+      35,
+      38,
+      41,
+      44,
+      47,
+      50
+    ],
+    "unchanged_rtl_sha256": {
+      "addsub16_cla.v": "eaf1e0c0048e34a2f93feb1414f5dede55d49b140d40f3ef777cd88d1707d743",
+      "alu16.v": "ac1e94a66ee28698f906da1927b50c96b80f3b04989b3c75b9cf6df5dde509e9",
+      "branch_target16.v": "7c48a5e0e8af99cccf66c6111b78f99e0fc8f096802e2d1c122fb7a04cb2739e",
+      "cla16.v": "8d3221021088d0362faf8cb4e39128d0bc2e8b6e145dfe30a5f11d1e44218d42",
+      "cla4_pg.v": "31434ab4794c155a4ad2f439b85bfbc0cf6216e86e1921f771d7b168d4e0fab7",
+      "cpu_system.sv": "68160c3b9442539be0628640dd3b0fd2cc4b7470482d1b48addbf1370e50d366",
+      "datapath_core.sv": "f33f9e0f22ae4a44fa42c1384ae8b4ff64eb107de125684b22f3d1fd830b1999",
+      "ees331_application.sv": "dc20ed66de199aea1518bac7cacc31947894e7da26fa1a16b6786550710bc61c",
+      "flags_reg.v": "fe0abc775c5a99ec4a77ad2bf45a750c1fe9d9cf0fd9bfe65ceab96d46eb50ac",
+      "imm_ext16.v": "9d0c17270462f619dff7a9f19cb618b7a6f482d8d2ddce76d9bd77fbca139844",
+      "isa_decode.v": "a8efdeccedd1df86fbebd12db7adbd75fc20cef9dca1e947ab5596e4f28cb5a2",
+      "operand_forward.v": "30513341d5b60a4393a1784dcc0cb756fd251206655a458f2e2c17e01d1faa65",
+      "pc16.v": "969f0729a1f09740bc9627294ba7f0d8e39f3eaa9f0071504455b42b45405a38",
+      "pre6_cpu_top.v": "cf2830c64b0081f48ce6daa45a778fb56f75e6e1ea825ffd88a5ac738e91f18f",
+      "pre6_ees331_top.sv": "bcbdcc600ae8eb85295ecf58a2748cfd50dc55cf6f383e46ee0dc3e1b8cacba0",
+      "regfile4x16.v": "06a3cb9622b766909a141c6dce572ea8d41e62fd91c7a44214dfa284e45a1029",
+      "sync_memories.v": "55b3b6fcac5c6fa556b769037282e58bae54bf9c46f7de622e22825ff7f170bf"
+    },
+    "input_sha256": {
+      "Vivado\\benchmarks\\copy_checksum\\dut_dm.mem": "197f1fe2407894679b9923c2a57e767eb7da5d09c232431ed09bdbf0a2d9889b",
+      "Vivado\\benchmarks\\copy_checksum\\dut_im.mem": "36fe5e15d7e041a8418829140e97784c7dc971ba16bf73ed120c9cc75fb9440b",
+      "Vivado\\benchmarks\\copy_checksum\\selected_events.mem": "425d8d596e3ee7596b55b85ca8425933b970dcb03193ff2e7e2ea668829453ea",
+      "Vivado\\benchmarks\\copy_checksum\\selected_expected.svh": "ba32f2d5a204c323e7f5394863e122964420e4df41cb56bbcf8c0ba135a74b9f",
+      "Vivado\\benchmarks\\copy_checksum\\selected_stores.mem": "e5c7e2d68037577d3b0514040eba4f0f5cf101800b48963de64a1d3d42dff673"
+    }
+  },
+  "hardware_final": {
+    "label": "stable_4",
+    "timestamp_ms": 1793795358483,
+    "build_id": "43484b4453500001",
+    "rf": [
+      0,
+      4658,
+      0,
+      32
+    ],
+    "ZCV": 0,
+    "halted": 1,
+    "fault": 0,
+    "C": 55,
+    "N": 35,
+    "S": 16,
+    "R": 0,
+    "stores": 8,
+    "done": 1,
+    "passed": 1,
+    "reset": 0,
+    "errors": 0,
+    "page": 15,
+    "display": "050f0001"
+  },
+  "button_samples": [
+    {
+      "label": "auto_start",
+      "timestamp_ms": 1793795537958,
+      "build_id": "43484b4453500001",
+      "rf": [
+        0,
+        4658,
+        0,
+        32
+      ],
+      "ZCV": 0,
+      "halted": 1,
+      "fault": 0,
+      "C": 55,
+      "N": 35,
+      "S": 16,
+      "R": 0,
+      "stores": 8,
+      "done": 1,
+      "passed": 1,
+      "reset": 0,
+      "errors": 0,
+      "page": 15,
+      "display": "050f0001"
+    },
+    {
+      "label": "button_121",
+      "timestamp_ms": 1793795551656,
+      "build_id": "43484b4453500001",
+      "rf": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ZCV": 0,
+      "halted": 0,
+      "fault": 0,
+      "C": 0,
+      "N": 0,
+      "S": 0,
+      "R": 0,
+      "stores": 0,
+      "done": 0,
+      "passed": 0,
+      "reset": 1,
+      "errors": 0,
+      "page": 15,
+      "display": "050f0001"
+    },
+    {
+      "label": "physical_S1_restarted",
+      "timestamp_ms": 1793795555045,
+      "build_id": "43484b4453500001",
+      "rf": [
+        0,
+        4658,
+        0,
+        32
+      ],
+      "ZCV": 0,
+      "halted": 1,
+      "fault": 0,
+      "C": 55,
+      "N": 35,
+      "S": 16,
+      "R": 0,
+      "stores": 8,
+      "done": 1,
+      "passed": 1,
+      "reset": 0,
+      "errors": 0,
+      "page": 15,
+      "display": "050f0001"
+    }
+  ],
+  "power_estimate_W": 0.124,
+  "power_confidence": "Low",
+  "power_simulation_activity_file": null,
+  "measured_frequency_Hz": null,
+  "clock_design_basis_Hz": 100000000,
+  "hardware_checker_scope": "One fixed checksum image; 35 ordered WB events with cycles, 8 stores with cycles, 16 load values, 16 exact stalls; all final RF shadows, flags, stop and counts",
+  "limitations": [
+    "Not exhaustive CPU verification",
+    "Other four programs freshly rerun in XSim; prior board receipts remain historical",
+    "Instruction image is fixed checksum; DIP changes display page only",
+    "No external DDR/cache, no Fmax search, no measured power or wall-clock timer",
+    "RF display is a committed-write shadow, not an independent RF read port"
+  ],
+  "broader_fresh_XSim": {
+    "nine_suites": "板上可视化验证\\验证记录\\pre6_core_regression_ojua6q50\\result.json",
+    "nine_suites_sha256": "b87c7ea028bb8f8557df815d8dea55d7ff686074071246a19296a3531178059b",
+    "independent48": "D:\\OneDrive - University of Glasgow\\同步文件夹\\大三上\\Courses\\数电\\CPU核心设计\\验证记录\\cpu_ac1_independent_8t62umfw\\independent_result.json",
+    "independent48_sha256": "40c6e141aae8ac2b82037ec38121d126cf9cb2449ab7be0b766069f12a97f259",
+    "scope": "48 distinct cases; 10 reset reruns; 58 result rows; not board cases"
+  },
+  "physical_observations": {
+    "recorded_utc": "2026-11-04T12:49:51.812906+00:00",
+    "source": "User observations in this chat, not a photograph or automated visual inspection",
+    "board": "EES-331",
+    "PYNQ_disconnected_user_confirmed": true,
+    "initial_display": "050F0001",
+    "LED0_blink_LED2_LED3_LED5_on_user_confirmed": true,
+    "S1_press_hold_2s_release_PASS_returns_user_confirmed": true,
+    "pages_confirmed": {
+      "02": "05021232",
+      "05": "05050055",
+      "09": "05090008"
+    },
+    "navigation_correction": "Initial second navigation reached page08=0000; single SW0 flip produced page09=0008. SW0 bit mapping confirmed, later pages05 and02 both confirmed."
+  }
+}

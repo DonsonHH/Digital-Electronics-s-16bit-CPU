@@ -1,0 +1,67 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Wed Nov  4 20:26:37 2026
+| Host         : LAPTOP-BSM79J69 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo_yil13ou_/reports/utilization.rpt
+| Design       : checksum_demo_top
+| Device       : xc7z020clg484-1
+| Speed File   : -1
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                        Instance                       |                        Module                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| checksum_demo_top                                     |                                                (top) |       1578 |       1554 |      24 |    0 | 3341 |      0 |      2 |          0 |
+|   (checksum_demo_top)                                 |                                                (top) |        159 |        159 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   dbg_hub                                             |                                              dbg_hub |        448 |        424 |      24 |    0 |  741 |      0 |      0 |          0 |
+|     inst                                              |                           dbg_hub_xsdbm_v3_0_5_xsdbm |        448 |        424 |      24 |    0 |  741 |      0 |      0 |          0 |
+|       BSCANID.u_xsdbm_id                              |                        dbg_hub_xsdbm_v3_0_5_xsdbm_id |        448 |        424 |      24 |    0 |  741 |      0 |      0 |          0 |
+|         SWITCH_N_EXT_BSCAN.bscan_switch               |                    dbg_hub_xsdbm_v3_0_5_bscan_switch |        124 |        124 |       0 |    0 |  125 |      0 |      0 |          0 |
+|         CORE_XSDB.UUT_MASTER                          |                       dbg_hub_xsdbm_v3_0_5_icon2xsdb |        272 |        248 |      24 |    0 |  554 |      0 |      0 |          0 |
+|           U_ICON_INTERFACE                            |                              dbg_hub_xsdbm_v3_0_5_if |        163 |        139 |      24 |    0 |  450 |      0 |      0 |          0 |
+|             U_CMD6_WR                                 |                           dbg_hub_xsdbm_v3_0_5_wrreg |         46 |         34 |      12 |    0 |  110 |      0 |      0 |          0 |
+|               U_WR_FIFO                               |                          dbg_hub_xsdbm_v3_0_5_wrfifo |         44 |         32 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_5_wrfifo_inst |                       dbg_hub_fifo_generator_v13_1_5 |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                   inst_fifo_gen                       |                 dbg_hub_fifo_generator_v13_1_5_synth |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                     gconvfifo.rf                      |                           dbg_hub_fifo_generator_top |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|                       grf.rf                          |                       dbg_hub_fifo_generator_ramfifo |         42 |         30 |      12 |    0 |   90 |      0 |      0 |          0 |
+|             U_CMD4                                    |         dbg_hub_xsdbm_v3_0_5_ctl_reg__parameterized0 |          9 |          9 |       0 |    0 |   62 |      0 |      0 |          0 |
+|             U_CMD6_RD                                 |                           dbg_hub_xsdbm_v3_0_5_rdreg |         67 |         55 |      12 |    0 |  134 |      0 |      0 |          0 |
+|               U_RD_FIFO                               |                          dbg_hub_xsdbm_v3_0_5_rdfifo |         65 |         53 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_5_rdfifo_inst |       dbg_hub_fifo_generator_v13_1_5__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                   inst_fifo_gen                       | dbg_hub_fifo_generator_v13_1_5_synth__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                     gconvfifo.rf                      |           dbg_hub_fifo_generator_top__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|                       grf.rf                          |       dbg_hub_fifo_generator_ramfifo__parameterized0 |         47 |         35 |      12 |    0 |  114 |      0 |      0 |          0 |
+|           U_XSDB_BUS_CONTROLLER                       |                         dbg_hub_xsdbm_v3_0_5_bus_ctl |         69 |         69 |       0 |    0 |   48 |      0 |      0 |          0 |
+|   debug_i                                             |                                             demo_vio |        257 |        257 |       0 |    0 | 1797 |      0 |      0 |          0 |
+|     inst                                              |                             demo_vio_vio_v3_0_27_vio |        257 |        257 |       0 |    0 | 1797 |      0 |      0 |          0 |
+|       U_XSDB_SLAVE                                    |                          demo_vio_xsdbs_v1_0_5_xsdbs |         77 |         77 |       0 |    0 |  161 |      0 |      0 |          0 |
+|       DECODER_INST                                    |                         demo_vio_vio_v3_0_27_decoder |         23 |         23 |       0 |    0 |   50 |      0 |      0 |          0 |
+|       PROBE_IN_INST                                   |                    demo_vio_vio_v3_0_27_probe_in_one |        151 |        151 |       0 |    0 | 1562 |      0 |      0 |          0 |
+|   demo_i                                              |                                        checksum_demo |        714 |        714 |       0 |    0 |  803 |      0 |      2 |          0 |
+|     scan_i                                            |                                      ees331_sevenseg |         37 |         37 |       0 |    0 |   63 |      0 |      0 |          0 |
+|     application_i                                     |                                   ees331_application |        548 |        548 |       0 |    0 |  579 |      0 |      2 |          0 |
+|       (application_i)                                 |                                   ees331_application |         88 |         88 |       0 |    0 |  211 |      0 |      0 |          0 |
+|       system_i                                        |                                           cpu_system |        460 |        460 |       0 |    0 |  368 |      0 |      2 |          0 |
+|         (system_i)                                    |                                           cpu_system |         78 |         78 |       0 |    0 |   97 |      0 |      0 |          0 |
+|         core                                          |                                        datapath_core |        345 |        345 |       0 |    0 |  268 |      0 |      0 |          0 |
+|           (core)                                      |                                        datapath_core |        199 |        199 |       0 |    0 |  249 |      0 |      0 |          0 |
+|           u_alu                                       |                                                alu16 |         93 |         93 |       0 |    0 |    0 |      0 |      0 |          0 |
+|             (u_alu)                                   |                                                alu16 |         78 |         78 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     checker_i                                         |                                     checksum_checker |         77 |         77 |       0 |    0 |   47 |      0 |      0 |          0 |
+|     display_i                                         |                                     checksum_display |         52 |         52 |       0 |    0 |  114 |      0 |      0 |          0 |
++-------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

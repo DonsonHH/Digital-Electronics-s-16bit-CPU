@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+NEGATIVE_CHECKER_PASS tests=14 positive_replay=1 rejected_corruptions=13
+$finish called at time : 13170 ns : File "C:/Users/Donson/AppData/Local/Temp/ees_checksum_demo__9k9xxn1/tb/tb_checker_negative.sv" Line 61

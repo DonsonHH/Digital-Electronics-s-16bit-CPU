@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-11-04T12:49:51.812906+00:00",
+  "source": "User observations in this chat, not a photograph or automated visual inspection",
+  "board": "EES-331",
+  "PYNQ_disconnected_user_confirmed": true,
+  "initial_display": "050F0001",
+  "LED0_blink_LED2_LED3_LED5_on_user_confirmed": true,
+  "S1_press_hold_2s_release_PASS_returns_user_confirmed": true,
+  "pages_confirmed": {
+    "02": "05021232",
+    "05": "05050055",
+    "09": "05090008"
+  },
+  "navigation_correction": "Initial second navigation reached page08=0000; single SW0 flip produced page09=0008. SW0 bit mapping confirmed, later pages05 and02 both confirmed."
+}

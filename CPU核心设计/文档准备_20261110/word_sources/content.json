@@ -1,0 +1,298 @@
+{
+  "DESIGN_FLOW": {
+    "title": "设计依赖与课程开发流程",
+    "paragraphs": [
+      "设计按依赖关系展开：先确定任务与接口，再定义ISA和架构副作用；随后分配运算、存储资源和流水阶段，规定级间载荷；在此基础上设计译码、前递、互锁和停止控制，完成RTL集成与分层验证，最后比较实现性能并进行实板验收。每一步都落实前一步的行为契约。",
+      "课程实施采用逐步集成：Pre2完成MUX和加法器，Pre3补齐ISA及关键部件，Pre4连接数据通路，Pre5完善流水控制，Pre6整合系统、功能与性能证据。[[N_COURSE_FLOW]]将课程成果映射到本文的主题章节。"
+    ],
+    "table": {
+      "id": "N_COURSE_FLOW",
+      "title": "课程任务与本规范的对应关系",
+      "widths": [
+        1.0,
+        2.4,
+        3.4
+      ],
+      "rows": [
+        [
+          "课程阶段",
+          "应说明的成果",
+          "主要阅读位置"
+        ],
+        [
+          "Pre2",
+          "mux、加法器及人工/EDA验证",
+          "第二章部件契约；第四章验证方法及历史原始记录"
+        ],
+        [
+          "Pre3",
+          "ISA、RF、ALU、PC、立即数扩展及验证",
+          "第一章指令契约；第二章资源和状态；第四章覆盖"
+        ],
+        [
+          "Pre4",
+          "数据通路、接口、典型指令、源码与波形",
+          "第二章五级路径和边界；第三章逐拍例；第四章连接与证据"
+        ],
+        [
+          "Pre5",
+          "CU结构、工作原理、状态图",
+          "第三章控制层次、CW、仲裁、FSM与并行实例"
+        ],
+        [
+          "Pre6",
+          "设计流程、整机集成、功能和性能",
+          "本节设计依赖；第四章系统层次、功能和性能结果"
+        ]
+      ]
+    }
+  },
+  "SINGLE_STATE": {
+    "title": "架构状态及其唯一更新责任",
+    "paragraphs": [
+      "流水线中的运算结果和标志候选只有在规定写入边沿才改变架构状态。ID读取与WB写入的是同一份RF；EX读取与WB更新的是同一份架构Z/C/V。M/W保存的cmp_z、c和v是尚待提交的候选值。",
+      "[[N_SINGLE_STATE]]归纳各类状态的更新责任。STR在MEM完成唯一一次DM写入，随后以有效标签进入WB；其他有效指令也按[[T16]]的规定完成后续阶段。观测状态的连接另见[[S:SYSTEM]]。"
+    ],
+    "table": {
+      "id": "N_SINGLE_STATE",
+      "title": "状态对象和唯一更新责任",
+      "widths": [
+        1.25,
+        2.0,
+        3.55
+      ],
+      "rows": [
+        [
+          "对象",
+          "实际保存位置",
+          "更新与使用规则"
+        ],
+        [
+          "PC",
+          "u_pc.pc，16位",
+          "唯一取指地址状态；Reset/redirect/hold/+1按资格采样"
+        ],
+        [
+          "架构RF",
+          "u_rf.regs，4×16位",
+          "ID两读、WB一写；内部WB→ID旁路；R0普通可写"
+        ],
+        [
+          "架构flags",
+          "u_flags.Z/C/V",
+          "WB按z_we/cv_we独立写；EX只读取或选择较新CMP候选"
+        ],
+        [
+          "D/X/M/W载荷",
+          "core现有流水字段及同步IM/DM输出",
+          "数据、CW和标签属于同一条指令；一个字段只由其所属时序块更新"
+        ],
+        [
+          "诊断原因与停止现场",
+          "core的原因/观测时序块",
+          "reason随标签推进；stop_pc/reason在停止边沿锁存并保持至Reset"
+        ],
+        [
+          "RF影子、最后store",
+          "cpu_system观察时序块",
+          "按合格事件记录结果；用于系统观测，复位清观察状态并保留DM"
+        ],
+        [
+          "板级复位及计数",
+          "ees331_application",
+          "请求同步、释放去抖和公开事件计数；不新增CPU流水级"
+        ]
+      ]
+    }
+  },
+  "CW_CLASSIFICATION": {
+    "title": "从ID译码到随行控制字",
+    "paragraphs": [
+      "ID把Opcode和字段转换为操作数选择、真实源掩码及副作用意图。CW_X、CW_M、CW_W是这些随行字段在EX、MEM和WB处的集合，总宽度分别为18、7、5位；字段随指令经过边界，并在最后使用后结束传递。",
+      "例如imm_signed在ID已用于扩展，无需带入EX；reg_write则要保存到WB，等待写入资格。[[N_SIGNAL_CLASSES]]区分操作意图、数据及标签、本拍动作，随后两张译码表给出全部Opcode的具体取值。"
+    ],
+    "table": {
+      "id": "N_SIGNAL_CLASSES",
+      "title": "三类信息的边界",
+      "widths": [
+        1.1,
+        2.6,
+        3.1
+      ],
+      "rows": [
+        [
+          "类别",
+          "实际字段或信号",
+          "含义及约束"
+        ],
+        [
+          "CW操作意图",
+          "alu_op、a/b选择、use_rd/rs、RW/MR/MW/ZW/CVW、wb_sel、jump/halt",
+          "描述这条指令后续需要什么；不等于当拍已经执行写入"
+        ],
+        [
+          "数据与元数据",
+          "操作数/立即数/结果/store数据；pc、rd/rs、valid、fault、reason、w_store",
+          "说明数据属于谁、是否有效和为何停止；候选flags是数据，valid/fault是资格标签"
+        ],
+        [
+          "当拍动作与下一状态",
+          "fetch_accept、pc_hold、qualified_redirect、dm_en/we、rf_we、z_we、cv_we、*_valid_next",
+          "由当前状态、CW和相关事件计算；仅在规定边沿更新各自状态或存储器"
+        ]
+      ]
+    }
+  },
+  "INTENT_ACTION": {
+    "level": 3,
+    "title": "有效资格将操作意图转换为写入",
+    "paragraphs": [
+      "reg_write=1表示这条指令需要更新RF。当它到达WB且有效、无故障、未复位，并处于允许推进的模式时，WBCU才产生rf_we。相同规则将Z/CV写意图转换为独立使能。",
+      "MEM按本条访存意图、有效标签和完整地址产生dm_en/dm_we。具体资格表达式与同拍事件的优先级统一见[[S:ARBITRATION]]。"
+    ]
+  },
+  "OVERVIEW": {
+    "title": "五级数据通路总体拓扑",
+    "paragraphs": [
+      "五级流水线将取指、读源、执行、访存和写回分开，使不同指令在同一周期使用不同阶段的资源。IF以PC向同步IM发出请求；ID译码并读取RF；EX完成运算、地址或分支计算；MEM连接DM；WB选择结果并更新RF和标志。",
+      "[[F01]]给出执行核心的整体连接，[[F02]]展开五级数据路径。阅读本章时先沿IF至WB追踪数值和标签；第三章再说明依赖、跳转和停止如何改变推进方式。"
+    ],
+    "table": {
+      "id": "N_TOP_CONTRACT",
+      "title": "五级数据通路阅读提要",
+      "widths": [
+        1.25,
+        2.55,
+        3.0
+      ],
+      "rows": [
+        [
+          "阶段或边界",
+          "主要数据流",
+          "本章阅读位置"
+        ],
+        [
+          "IF",
+          "PC字地址→同步IM→指令",
+          "PC与目标计算；四个流水边界"
+        ],
+        [
+          "ID",
+          "指令字段→RF两路读值与扩展立即数",
+          "寄存器组与立即数扩展"
+        ],
+        [
+          "EX",
+          "操作数选择→ALU、比较器和分支目标",
+          "选择器、ALU与标志候选"
+        ],
+        [
+          "MEM",
+          "有效地址与store_data→DM",
+          "统一五级执行契约"
+        ],
+        [
+          "WB",
+          "运算结果或load_data→RF与flags",
+          "架构状态和更新边沿"
+        ],
+        [
+          "级间载荷",
+          "数据、控制意图与有效标签一起传递",
+          "四个流水边界的载荷清单"
+        ]
+      ]
+    }
+  },
+  "SYSTEM": {
+    "title": "系统层次与启动观测",
+    "paragraphs": [
+      "系统封装提供两项服务：按核心的一拍契约返回IM/DM数据，以及从合格事件记录可读结果。[[F11]]展示存储连接和观察状态，后续接口表区分当前事件与稳定停止现场。",
+      "observe_wb_valid表示存在WB标签；排除wb_fault后才计合法完成，检查observe_rf_we后才计RF写入。STR、分支和HALT因此可以完成而不写RF。系统用这一事件区分维护RF写回影子、最后完成PC和最后store。"
+    ]
+  },
+  "BOARD": {
+    "title": "板级时钟复位与观测边界",
+    "paragraphs": [
+      "EES-331实现目标为xc7z020clg484-1。板级将M19的100MHz时钟送入BUFG，PL按键S1位于L18并采用低有效输入；VIO与应用逻辑使用同一时钟。[[F12]]展示从系统封装到器件顶层的连接。"
+    ]
+  },
+  "VERIFICATION": {
+    "title": "分层验证方法与证据范围",
+    "paragraphs": [
+      "验证按单元、流水控制、文件启动系统和实板逐层集成。单元与ISA模型确定预期，流水断言检查发生时刻，系统程序连接真实同步存储接口，最终通过EES-331稳定终态和计数核对默认AC1。",
+      "第三章五个实例沿用已绑定当前默认源码的逐拍CSV，运行来源见附录。",
+      "2026年11月9日，用ROSS MCP 2026.10.1启动Vivado 2026.1，复跑teacher_system与tb_teacher_frames。62例共有72段运行，10个复位用例各含前、后两段；逐拍核对1,352帧并读回18,432个DM字。汇总CSV与2025.2存档逐字节一致，13份核心RTL与已验收实现输入一致。",
+      "配套自测顶层teacher_validation_top在核外增加调度、自动检查和LED/数码管，与第4.3、4.5节的ees331_top五程序构建分开统计；两者时序和实板证据均属2025.2。",
+      "另用2026.1 XSim命令行复跑独立48例；58行结果和952行逐拍CSV与0d888cc基准一致。两套用例有交叠，不相加。两项复跑都是行为仿真，记录见附录A.2。"
+    ],
+    "table": {
+      "id": "N_EVIDENCE",
+      "title": "EES-331实板功能与复位结果",
+      "widths": [
+        1.25,
+        2.85,
+        2.7
+      ],
+      "rows": [
+        [
+          "检查对象",
+          "实际记录",
+          "可支持的结论"
+        ],
+        [
+          "五个正常HALT程序",
+          "all_ops、baseline、loop、memory_copy、copy_checksum；各两份原始VIO快照",
+          "RF写回影子、Z/C/V、停止PC、最后store及计数符合独立预期"
+        ],
+        [
+          "周期计数",
+          "25、17、30、15、55",
+          "默认AC1五程序计数与周期模型一致"
+        ],
+        [
+          "停止后S1复位",
+          "按住时core_reset=1，公开状态与计数清0；松开后checksum重获55周期终态",
+          "已停止CPU可通过实际S1复位重启"
+        ],
+        [
+          "证据范围",
+          "稳定终态和计数来自实板；内部逐拍和故障案例来自仿真",
+          "独立频率、直接运行时间、功耗及实验候选的实板验证尚未完成"
+        ]
+      ]
+    }
+  },
+  "PERFORMANCE": {
+    "title": "性能基线与统计口径",
+    "paragraphs": [
+      "性能先按同一工作负载统计周期，再结合实现边界比较面积和时序。核心、文件启动系统OOC、含VIO板级分别计量，候选与AC1采用相同程序、RAM、器件、调试配置和工具约束成对比较。",
+      "五个默认AC1程序的周期来自实板VIO。按100MHz设计频率可换算程序时间；该换算与独立仪器直接计时分开解释。"
+    ]
+  },
+  "EXPERIMENTS": {
+    "title": "隔离性能候选与取舍",
+    "paragraphs": [
+      "两个候选分别检验组合MUX改写和延迟消费STR数据的价值。前者应保持每拍行为；后者调整特定STR相关的停顿规则，因此同时检查ISA事件顺序与新周期契约。两个候选独立评价，默认核心继续采用AC1。",
+      "正常HALT的copy_checksum含35条完成指令。AC1为35+4+16=55拍，WB到MEM候选为35+4+8=47拍；少的8拍来自STR数据相关等待。以下分别说明机制、覆盖、实现代价及保留候选的原因。"
+    ]
+  },
+  "REPRODUCE": {
+    "title": "复现入口与文档维护",
+    "paragraphs": [
+      "从仓库根目录运行下列入口，或使用脚本绝对路径。工具选择优先级为显式CLI、tools.local.json、CPU_VIVADO_BIN/CPU_PYTHON、PATH；个人工具路径保存在本机配置。",
+      "每次执行建立新attempt，保存源码和镜像快照、输入指纹、原始日志、CSV及完成状态。历史结果校验与新工具执行分别记录；失败尝试保留。已有Vivado工程拒绝覆盖，程序镜像变化后建立新工程。",
+      "文档源由architecture.json组织章节和职责，sections.json保存正文、表格、公式与稳定锚点，content.json维护连贯说明。build_core_document.py生成单一核心Word，再由Word更新目录和引用并检查全页渲染。本文语言整理保持默认AC1、ISA及原有流水行为。"
+    ],
+    "code": [
+      "python -B -X utf8 CPU核心设计/Vivado/verify.py --suite all",
+      "python -B -X utf8 CPU核心设计/系统/run_system.py --test all",
+      "python -B -X utf8 CPU核心设计/Vivado/run_independent.py",
+      "python -B -X utf8 CPU核心设计/板级/run_matrix.py --candidate ac1",
+      "python -B -X utf8 CPU核心设计/板级/run_matrix.py --candidate forward_onehot",
+      "python -B -X utf8 CPU核心设计/板级/run_matrix.py --candidate wb_mem",
+      "python -B -X utf8 CPU核心设计/文档源/build_core_document.py --independent-run <48例记录>",
+      "python -B -X utf8 CPU核心设计/文档源/validate_document.py --document <核心Word>"
+    ]
+  }
+}

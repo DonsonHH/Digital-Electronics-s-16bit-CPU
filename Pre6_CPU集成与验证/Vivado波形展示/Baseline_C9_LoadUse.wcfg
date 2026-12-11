@@ -1,0 +1,194 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="baseline.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl"/>
+            <top_module name="tb_pre6_cpu"/>
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="195.000 ns"/>
+      <ZoomEndTime time="250.000 ns"/>
+      <Cursor1Time time="224.000 ns"/>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="310"/>
+      <ValueColumnWidth column_width="110"/>
+   </column_width_setting>
+   <WVObjectSize size="22"/>
+   <wave_markers>
+      <marker time="225000" label="C9 edge"/><marker time="235000" label="Bubble ends / W to EX"/></wave_markers>
+   <wvobject type="divider" fp_name="divider1">
+      <obj_property name="label">STAGES: valid + PC</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/clk" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+      <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="label">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/d_valid" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">d_valid</obj_property>
+      <obj_property name="ObjectShortName">d_valid</obj_property>
+      <obj_property name="CustomSignalColor">#69C8FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="label">d_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/d_pc" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">d_pc[15:0]</obj_property>
+      <obj_property name="ObjectShortName">d_pc[15:0]</obj_property>
+      <obj_property name="CustomSignalColor">#69C8FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">d_pc</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/x_valid" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">x_valid</obj_property>
+      <obj_property name="ObjectShortName">x_valid</obj_property>
+      <obj_property name="CustomSignalColor">#69C8FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="label">x_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/x_pc" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">x_pc[15:0]</obj_property>
+      <obj_property name="ObjectShortName">x_pc[15:0]</obj_property>
+      <obj_property name="CustomSignalColor">#69C8FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">x_pc</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/m_valid" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">m_valid</obj_property>
+      <obj_property name="ObjectShortName">m_valid</obj_property>
+      <obj_property name="CustomSignalColor">#69C8FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="label">m_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/m_pc" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">m_pc[15:0]</obj_property>
+      <obj_property name="ObjectShortName">m_pc[15:0]</obj_property>
+      <obj_property name="CustomSignalColor">#69C8FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">m_pc</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/w_valid" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">w_valid</obj_property>
+      <obj_property name="ObjectShortName">w_valid</obj_property>
+      <obj_property name="CustomSignalColor">#69C8FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="label">w_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/w_pc" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">w_pc[15:0]</obj_property>
+      <obj_property name="ObjectShortName">w_pc[15:0]</obj_property>
+      <obj_property name="CustomSignalColor">#69C8FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">w_pc</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider11">
+      <obj_property name="label">LOAD USE</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/load_use" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">load_use</obj_property>
+      <obj_property name="ObjectShortName">load_use</obj_property>
+      <obj_property name="CustomSignalColor">#FFB347</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="label">load_use</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/pc_hold" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">pc_hold</obj_property>
+      <obj_property name="ObjectShortName">pc_hold</obj_property>
+      <obj_property name="CustomSignalColor">#FFB347</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="label">pc_hold</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/dut/u_cpu_system_inst/core/rs_fwd_sel" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">rs_fwd_sel[1:0]</obj_property>
+      <obj_property name="ObjectShortName">rs_fwd_sel[1:0]</obj_property>
+      <obj_property name="CustomSignalColor">#A9E8B9</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      <obj_property name="label">rs_fwd_sel</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider16">
+      <obj_property name="label">BRANCH</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider21">
+      <obj_property name="label">WRITES / STOP</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/mem_we" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">mem_we</obj_property>
+      <obj_property name="ObjectShortName">mem_we</obj_property>
+      <obj_property name="CustomSignalColor">#FFB347</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="label">dm_we</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/mem_addr" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">mem_addr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_addr[15:0]</obj_property>
+      <obj_property name="CustomSignalColor">#FFB347</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">dm_addr</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/mem_data" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">mem_data[15:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_data[15:0]</obj_property>
+      <obj_property name="CustomSignalColor">#FFB347</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">dm_data</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/rw" type="logic">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">rw</obj_property>
+      <obj_property name="ObjectShortName">rw</obj_property>
+      <obj_property name="CustomSignalColor">#A9E8B9</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="label">rf_we</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/rd" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">rd[1:0]</obj_property>
+      <obj_property name="ObjectShortName">rd[1:0]</obj_property>
+      <obj_property name="CustomSignalColor">#A9E8B9</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      <obj_property name="label">wb_rd</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pre6_cpu/check/data" type="array">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">data[15:0]</obj_property>
+      <obj_property name="ObjectShortName">data[15:0]</obj_property>
+      <obj_property name="CustomSignalColor">#A9E8B9</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">wb_data</obj_property>
+   </wvobject>
+   </wave_config>
